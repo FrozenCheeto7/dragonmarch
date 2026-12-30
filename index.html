@@ -4,7 +4,7 @@
 <meta name="description" content="Dragonmarch, a medieval turn-based tactics game. Play the computer, pass one phone around, or play friends online.">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dragonmarch"><meta name="theme-color" content="#1c1b2e">
-<style>.code{font-size:30px;letter-spacing:.14em}input[type=email],input[type=password]{width:100%;min-height:52px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px}#home .big{max-width:7.5em}.al{border:3px solid var(--ink)}.al .row{flex-wrap:nowrap}.num{display:inline-block;min-width:1.5em;padding:0 .35em;border-radius:1em;background:var(--ember);color:#fff;text-align:center;font-size:.8em}mark{background:var(--ember);color:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap}.pals{display:grid;gap:8px}.pal{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 6px 6px 14px}.pal .pn{flex:1;text-align:left;background:none;padding-left:0;overflow-wrap:anywhere}.pal small{padding-right:10px}#alerts:empty,#lists:empty{display:none}</style>
+<style>.code{font-size:30px;letter-spacing:.14em}input[type=email],input[type=password]{width:100%;min-height:52px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px}#home .big{max-width:7.5em}.al{border:3px solid var(--ink)}.al .row{flex-wrap:nowrap}.num{display:inline-block;min-width:1.5em;padding:0 .35em;border-radius:1em;background:var(--ember);color:#fff;text-align:center;font-size:.8em}mark{background:var(--ember);color:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap}.pals{display:grid;gap:8px}.pal{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 6px 6px 14px}.pal .pn{flex:1;text-align:left;background:none;padding-left:0;overflow-wrap:anywhere}.pal small{padding-right:10px}#alerts:empty,#lists:empty,#more:empty{display:none}.fold{background:#ffe9a8;border-radius:14px}#more{display:grid;gap:10px}.fold summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 16px;cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary b{flex:1}.fold summary::after{content:"";width:9px;height:9px;margin:-4px 2px 0 4px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}.fold[open] summary::after{transform:rotate(225deg);margin-top:5px}.fb{display:grid;gap:8px;padding:2px 10px 10px}.fb>button{background:#fff}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@400;500;800&display=swap">
 <style>
@@ -37,7 +37,7 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
 .game{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;padding:12px 14px;border-radius:14px;font-weight:600}
 .game b{display:block;font-weight:800;font-size:17px;overflow-wrap:anywhere}.game small{font-size:14px}
 .game .big{font-size:18px;text-align:right}
-.game svg{width:44px;height:44px}
+.game svg{width:44px;height:44px}.game svg.hp{width:56px;height:56px;margin:-4px 0 -4px -4px;border-radius:12px;background:#ffe9a8}
 .note{background:var(--soft);border-radius:14px;padding:12px 14px}.note.warn{background:#fff;border:2px solid var(--ember)}
 </style>
 <main id="home">
@@ -58,8 +58,9 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
   <section id="alerts" aria-live="polite"></section>
   <section id="nameBox"><label for="nick"><b>Your name in games</b></label><input id="nick" type="text" maxlength="18" autocomplete="nickname" placeholder="Shown on your side of the board"></section>
   <section id="net"></section>
-  <section class="acts"><h2 style="grid-column:1/-1">Play on this phone</h2><button class="go" id="bNew">New game</button></section>
+  <section class="acts" id="solo"><h2 style="grid-column:1/-1">Play on this phone</h2><button class="go" id="bNew">New game</button></section>
   <section id="lists"></section>
+  <section id="more"></section>
 </main>
 
 <style>
@@ -143,7 +144,7 @@ dl{margin:0;display:grid;gap:8px}dt{font-weight:800}dd{margin:0}
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<script src="engine.js?v=96b543de"></script><script type="module" src="cloud.js?v=1d299e4a"></script>
+<script src="engine.js?v=96b543de"></script><script type="module" src="cloud.js?v=867c852c"></script>
 <script>
 {
 // ---------- art: every unit drawn on a 40 x 40 tile; --t and --d are the side's colour and its shade ----------
@@ -496,6 +497,9 @@ const SLOTS = ["ai", "pass"], saved = (k) => { const d = store.get(k, null); if 
 const names = (l) => (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0] || "");
 const turnsOf = (s) => [...s.co.keys()];
 const sideNames = (d, s) => (s.team ? [0, 1].map((t) => names(turnsOf(s).filter((o) => s.team[o] === t).map((o) => d.seats[o].name))).join(" against ") : d.seats.length === 2 ? d.seats[0].name + " against " + d.seats[1].name : names(d.seats.map((q) => q.name)));
+// The hero you picked, in their color. A question mark until a random one is revealed, and a plain unit when a game has no heroes
+const heroPic = (seat, on, unit, o, hide) => { const k = seat && seat.co; return !on || !(k === "random" || FP.CO[k]) ? pic(unit, o) : hide || k === "random" ? `<svg class="hp s0" viewBox="0 0 120 120" aria-hidden="true"><use href="#f_random"/></svg>` : `<svg class="hp s0" style="${dye([k])}" viewBox="0 0 120 120" aria-hidden="true"><use href="#f_${k}"/></svg>`; };
+const slotPic = (k, d, q) => { const i = Math.max(0, d.seats.findIndex((z) => !z.cpu)); return heroPic(d.seats[i], !!q.co[i], k === "ai" ? "tank" : "rifle", 0, d.seats[i].rnd); };
 
 
 const SEATS = [0, 3, 1, 2]; // with teams, players 1 and 2 are partners: which seat each player takes
@@ -1084,44 +1088,68 @@ const free_ = (z) => !z || !!z.ask, other = (f) => f.uids.find((u) => u !== ME.u
 const NAME = /^[A-Za-z0-9_-]{3,15}$/, NAMEHELP = "3 to 15 letters, numbers, - or _. This is how friends find you.";
 
 function wonText(q) { const w = q.seats[q.win], d = q.team ? (() => { try { return JSON.parse(JSON.parse(q.doc).cst).team; } catch { return null; } })() : null, me = q.seats.findIndex((z) => z && z.uid === ME.uid), mine = q.win === me || (d && q.win >= 0 && d[q.win] === d[me]); return mine ? "You won" : w ? `${w.cpu ? "The computer" : w.name} won` : "Game over"; }
+const FOLD = {}; // which lists are open on the home screen
+const fold = (k, name, note, body, open = false) => `<details class="fold" data-f="${k}" ${(FOLD[k] ?? open) ? "open" : ""}><summary><b>${name}</b><span>${note}</span></summary><div class="fb">${body}</div></details>`;
+$("home").addEventListener("click", (e) => { const m = e.target.closest("summary"); if (m) FOLD[m.parentNode.dataset.f] = !m.parentNode.open; });
 function netHome() {
-  const box = $("net"); if (!box) return; const h = [], A = [], act = (k, id) => `data-a="${k}" data-i="${esc(id)}"`;
-  const card = (icon, o, b, t, go, at) => `<button class="game al" ${at}>${pic(icon, o)}<span><b>${esc(b)}</b><small>${esc(t)}</small></span><span class="big">${go}</span></button>`, mapOf = (q) => (FP.MAPS[q.map] || {}).name || "", seat = (q) => Math.max(0, q.seats.findIndex((z) => z && z.uid === ME.uid)), rivals = (q) => names(q.seats.filter((z) => !z || z.uid !== ME.uid).map((z) => (!z ? "an open place" : z.cpu ? "the computer" : z.name)));
+  const box = $("net"); if (!box) return; const h = [], M = [], A = [], act = (k, id) => `data-a="${k}" data-i="${esc(id)}"`;
+  const mine_ = (q, unit) => { const i = seat(q), z = q.seats[i], d = z && z.rnd && q.day === 1 && store.get("on_" + q.id, null); return heroPic(z, q.cmd, unit, i, z && z.rnd && q.day === 1 && (!d || d.seats[i].rnd)); };
+  const card = (icon, o, b, t, go, at) => `<button class="game al" ${at}>${typeof icon === "object" ? icon.p : pic(icon, o)}<span><b>${esc(b)}</b><small>${esc(t)}</small></span><span class="big">${go}</span></button>`, mapOf = (q) => (FP.MAPS[q.map] || {}).name || "", seat = (q) => Math.max(0, q.seats.findIndex((z) => z && z.uid === ME.uid)), rivals = (q) => names(q.seats.filter((z) => !z || z.uid !== ME.uid).map((z) => (!z ? "an open place" : z.cpu ? "the computer" : z.name)));
   // ---- alerts: anything waiting for you, at the top
   if (ME) {
     PALS.filter((f) => !f.ok && f.from !== ME.uid).forEach((f) => A.push(`<div class="game al">${pic("rifle", 0)}<span><b>${esc(palName(f))} wants to be friends</b></span><span class="row"><button ${act("palno", f.id)}>No</button><button class="go" ${act("palok", f.id)}>Accept</button></span></div>`));
     ASKS.forEach((q) => A.push(card("tank", 0, `${(q.seats.find((z) => z && z.uid === q.host) || {}).name || "A friend"} challenges you!`, `${mapOf(q)}${q.limit ? `, ${LIMITS.find((l) => l[0] === q.limit)?.[1] || "limited time"} per turn` : ""}`, "Answer", act("ask", q.id))));
-    (MINE || []).filter(yours).forEach((q) => A.push(card("tank", seat(q), `Your turn against ${rivals(q)}`, `${mapOf(q)}, day ${+q.day}${q.deadline ? ", " + timeLeft(q) : ""}`, "Play", act("open", q.id))));
-    (MINE || []).filter((q) => late(q) && !seen_().includes(lateKey(q))).forEach((q) => A.push(card("tank", seat(q), `${(q.seats.find((z) => z && z.uid === q.turn) || {}).name} ran out of time`, `${mapOf(q)}, day ${+q.day}`, "Decide", act("late", q.id))));
-    (MINE || []).filter((q) => q.host === ME.uid && q.status === "open" && (q.no || []).length).forEach((q) => A.push(card("scout", 0, `${names(q.no)} said no to your game`, `${mapOf(q)}. Tap to invite someone else`, "See", act("open", q.id))));
-    (MINE || []).filter((q) => q.status === "done" && !seen_().includes(q.id)).forEach((q) => A.push(card("lord", seat(q), `${wonText(q)} against ${rivals(q)}`.replace(/^(.*) won against .*$/, (m, w) => (w === "You" ? m : `${w} won your game`)), `${mapOf(q)}${q.why === "time" ? ". Time ran out" : ""}`, "See", act("open", q.id))));
+    (MINE || []).filter(yours).forEach((q) => A.push(card({ p: mine_(q, "tank") }, 0, `Your turn against ${rivals(q)}`, `${mapOf(q)}, day ${+q.day}${q.deadline ? ", " + timeLeft(q) : ""}`, "Play", act("open", q.id))));
+    (MINE || []).filter((q) => late(q) && !seen_().includes(lateKey(q))).forEach((q) => A.push(card({ p: mine_(q, "tank") }, 0, `${(q.seats.find((z) => z && z.uid === q.turn) || {}).name} ran out of time`, `${mapOf(q)}, day ${+q.day}`, "Decide", act("late", q.id))));
+    (MINE || []).filter((q) => q.host === ME.uid && q.status === "open" && (q.no || []).length).forEach((q) => A.push(card({ p: mine_(q, "scout") }, 0, `${names(q.no)} said no to your game`, `${mapOf(q)}. Tap to invite someone else`, "See", act("open", q.id))));
+    (MINE || []).filter((q) => q.status === "done" && !seen_().includes(q.id)).forEach((q) => A.push(card({ p: mine_(q, "lord") }, 0, `${wonText(q)} against ${rivals(q)}`.replace(/^(.*) won against .*$/, (m, w) => (w === "You" ? m : `${w} won your game`)), `${mapOf(q)}${q.why === "time" ? ". Time ran out" : ""}`, "See", act("open", q.id))));
   }
-  const ai = saved("ai"); if (ai && ai.status === "live") A.push(card("tank", 0, "Your turn against the computer", `${FP.MAPS[ai.map].name}, day ${+ai.day}`, "Play", act("local", "ai")));
+  const ai = saved("ai"); if (ai && ai.status === "live") A.push(card({ p: slotPic("ai", ai, JSON.parse(ai.cst)) }, 0, "Your turn against the computer", `${FP.MAPS[ai.map].name}, day ${+ai.day}`, "Play", act("local", "ai")));
   $("alerts").innerHTML = A.length ? `<h2>Waiting for you <span class="num">${A.length}</span></h2>${A.join("")}` : "";
   // ---- online: log in, start, friends
   if (!window.CLOUD) h.push(`<p class="note">${netBad || "Connecting…"}</p>`);
   else if (!ME) h.push(`<p>Play friends, each on your own phone.${wantJoin ? " <b>Log in or sign up to join your friend's game.</b>" : ""}</p><button class="go" id="nIn">Log in or sign up</button>`);
   else {
-    h.push(`<div class="acts"><button class="go" id="nNew">New online game</button><button id="nJoin" style="grid-column:1/-1">Join with a code</button></div>`);
+    h.push(`<div class="acts"><button class="go" id="nNew">Play online</button><button id="nLocal">Play on this ${/iPad/.test(navigator.userAgent) || (APPLE && innerWidth > 700) ? "iPad" : innerWidth > 700 ? "device" : "phone"}</button><button id="nJoin">Join with a code</button></div>`);
     if (netBad) h.push(`<p class="note warn">${esc(netBad)}</p>`);
     const l = pals(), out = PALS.filter((f) => !f.ok && f.from === ME.uid);
-    h.push(`<div class="row"><h2 class="grow">Friends</h2><button id="fAdd">Add a friend</button></div>` + (l.length || out.length ? `<div class="pals">${l.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><button class="go" ${act("dare", other(f))}>Challenge</button></div>`).join("")}${out.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><small>Hasn't answered yet</small></div>`).join("")}</div>` : `<p>Add a friend by their username, then you can challenge them any time.</p>`));
-    h.push(`<div class="row"><span class="grow">Logged in as <b>${esc(ME.name)}</b></span><button id="nOut">Log out</button></div>`);
+    M.push(fold("pals", "Friends", l.length ? l.length : "", (l.length || out.length ? `<div class="pals">${l.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><button class="go" ${act("dare", other(f))}>Challenge</button></div>`).join("")}${out.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><small>Hasn't answered yet</small></div>`).join("")}</div>` : `<p>Add a friend by their username, then you can challenge them any time.</p>`) + `<button id="fAdd">Add a friend</button>`, !l.length && !out.length));
+    const al = alertBox(), quiet = al.includes("aOff"); if (al && !quiet) h.push(al); // tucked away once alerts are on
+    M.push(fold("me", "Account", esc(ME.name), (quiet ? al : "") + `<button id="nOut">Log out</button>`));
   }
-  box.innerHTML = "<h2>Play online</h2>" + h.join(""); $("nameBox").hidden = !!ME;
+  box.innerHTML = `<h2>${ME ? "New game" : "Play online"}</h2>` + h.join(""); $("nameBox").hidden = $("solo").hidden = !!(ME && window.CLOUD);
   // ---- every game, with whose move it is
   const live = (MINE || []).filter((q) => q.status !== "done").sort((a, b) => yours(b) - yours(a) || b.updated - a.updated), over = (MINE || []).filter((q) => q.status === "done").sort((a, b) => b.updated - a.updated).slice(0, 5);
-  const row = (q) => { const w = q.seats.find((z) => z && z.uid === q.turn); return `<button class="game" ${act("open", q.id)}>${pic(q.status === "open" ? "scout" : yours(q) ? "tank" : "rifle", seat(q))}<span><b>${esc("You and " + rivals(q))}</b><small>${esc(mapOf(q))}${q.status === "live" ? `, day ${+q.day}` : ""}${q.status === "live" && q.deadline ? ", " + timeLeft(q) : ""}</small></span><span class="big">${q.status === "done" ? esc(wonText(q)) : q.status === "open" ? `Waiting on ${esc(names(q.seats.filter(free_).map((z) => (z ? z.name : "a player"))))}` : yours(q) ? "<mark>Your turn</mark>" : `Waiting on ${esc((w || {}).name || "")}${late(q) ? ", out of time" : ""}`}</span></button>`; };
-  const near = SLOTS.map((k) => { const d = saved(k); if (!d) return null; const q = JSON.parse(d.cst); return [d.status === "done", `<button class="game" ${act("local", k)} style="${dye(q.co)}">${pic(k === "ai" ? "tank" : "rifle", 0)}<span><b>${esc(sideNames(d, q))}</b><small>${FP.MAPS[d.map].name}${k === "ai" ? ", computer on " + LEVEL[d.lvl || "normal"][0].toLowerCase() : ", sharing this phone"}, day ${+d.day}</small></span><span class="big">${d.status === "done" ? "Finished" : k === "ai" ? "<mark>Your turn</mark>" : esc(d.seats[q.turn].name) + "'s turn"}</span></button>`]; }).filter(Boolean);
+  const row = (q) => { const w = q.seats.find((z) => z && z.uid === q.turn); return `<button class="game" ${act("open", q.id)}>${mine_(q, q.status === "open" ? "scout" : yours(q) ? "tank" : "rifle")}<span><b>${esc("You and " + rivals(q))}</b><small>${esc(mapOf(q))}${q.status === "live" ? `, day ${+q.day}` : ""}${q.status === "live" && q.deadline ? ", " + timeLeft(q) : ""}</small></span><span class="big">${q.status === "done" ? esc(wonText(q)) : q.status === "open" ? `Waiting on ${esc(names(q.seats.filter(free_).map((z) => (z ? z.name : "a player"))))}` : yours(q) ? "<mark>Your turn</mark>" : `Waiting on ${esc((w || {}).name || "")}${late(q) ? ", out of time" : ""}`}</span></button>`; };
+  const near = SLOTS.map((k) => { const d = saved(k); if (!d) return null; const q = JSON.parse(d.cst); return [d.status === "done", `<button class="game" ${act("local", k)} style="${dye(q.co)}">${slotPic(k, d, q)}<span><b>${esc(sideNames(d, q))}</b><small>${FP.MAPS[d.map].name}${k === "ai" ? ", computer on " + LEVEL[d.lvl || "normal"][0].toLowerCase() : ", sharing this phone"}, day ${+d.day}</small></span><span class="big">${d.status === "done" ? "Finished" : k === "ai" ? "<mark>Your turn</mark>" : esc(d.seats[q.turn].name) + "'s turn"}</span></button>`]; }).filter(Boolean);
   const on = [...live.map(row), ...near.filter((z) => !z[0]).map((z) => z[1])], off = [...over.map(row), ...near.filter((z) => z[0]).map((z) => z[1])];
-  $("lists").innerHTML = `${on.length || (ME && !MINE) ? `<h2>Open games</h2>${ME && !MINE ? "<p>Loading your online games…</p>" : ""}${on.join("")}` : ""}${off.length ? `<h2>Finished games</h2>${off.join("")}` : ""}`;
+  $("lists").innerHTML = `${on.length || (ME && !MINE) ? `<h2>Open games</h2>${ME && !MINE ? "<p>Loading your online games…</p>" : ""}${on.join("")}` : ""}`;
+  if (off.length) M.push(fold("off", "Finished games", off.length, off.join(""))); $("more").innerHTML = M.join("");
+  if (ME && MINE) badge(A.length);
   document.title = (A.length ? `(${A.length}) ` : "") + "Dragonmarch";
 }
 function lists() { netHome(); }
+// ---- alerts on the phone itself, even when the game is closed. Apple only allows them once the game is on the Home Screen
+const APPLE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), onHome = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches, canPush = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let SW = null, counted = -1; const deviceId = () => { let d = store.get("device", ""); if (!d) { d = Math.random().toString(36).slice(2, 12); store.set("device", d); } return d; };
+function alertBox() {
+  if (APPLE && !onHome()) return `<p class="note">Want an alert when it's your turn? Tap Share, then Add to Home Screen, and open the game from there.</p>`;
+  if (!canPush()) return ""; if (Notification.permission === "denied") return `<p class="note">Alerts are blocked. To get them, open Settings, then Notifications, find Dragonmarch and turn on Allow Notifications.</p>`;
+  return Notification.permission === "granted" && store.get("push", "") === ME.uid ? `<div class="row"><span class="grow">Alerts are on</span><button id="aTest">Send a test</button><button id="aOff">Turn off</button></div>` : `<button class="go" id="aOn">Turn on alerts</button><p class="mn">Get an alert when it's your turn or a friend challenges you.</p>`;
+}
+function badge(n) { if (n === counted) return; counted = n; try { if (navigator.setAppBadge) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch {} if (SW && SW.active) SW.active.postMessage({ count: n }); }
+async function subscribe() { const w = await navigator.serviceWorker.ready, k = Uint8Array.from(atob(CLOUD.pushKey.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)); const s = (await w.pushManager.getSubscription()) || (await w.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: k })); await CLOUD.savePush(deviceId(), JSON.stringify(s)); store.set("push", ME.uid); }
+async function alertsOn(b) { b.disabled = true; try { if ((await Notification.requestPermission()) !== "granted") return netHome(); await subscribe(); netHome(); testAlert(); } catch (e) { b.disabled = false; toast("Alerts couldn't be turned on. " + say(e)); } }
+async function testAlert() { const n = await CLOUD.nudge("test"); toast(n > 0 ? "Test alert sent" : n < 0 ? "The alert sender couldn't be reached. Check the address in alerts.txt" : "The test alert didn't go through. Turn alerts off and on again."); }
+async function alertsOff() { store.set("push", ""); netHome(); try { await CLOUD.savePush(deviceId(), null); const s = SW && (await SW.pushManager.getSubscription()); if (s) await s.unsubscribe(); } catch {} }
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").then((r) => { SW = r; }, () => {}); navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.game) fromAlert(e.data.game); }); }
+let wantGame = (new URLSearchParams(location.search).get("g") || "").replace(/[^A-Z0-9]/g, "").slice(0, 6);
+function fromAlert(id) { wantGame = id; goGame(); }
+function goGame() { if (!wantGame || !MINE || busy || !MINE.some((q) => q.id === wantGame)) return; const id = wantGame; wantGame = ""; if (location.search) history.replaceState(null, "", location.pathname); if (G && G.doc.on === id) return; if (dlg.open) dlg.close(); if (G) leave(); openNet(id); }
 $("home").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.a, i = b.dataset.i, f = PALS.find((z) => z.id === i), oops = (x) => toast(say(x));
-  if (b.id === "nIn") account(); if (b.id === "nOut") ask("Log out?", "Your games stay in your account.", "Log out", () => CLOUD.logOut()); if (b.id === "nNew") setup(true); if (b.id === "nJoin") askCode(); if (b.id === "fAdd") addPal();
+  if (b.id === "nIn") account(); if (b.id === "nOut") ask("Log out?", "Your games stay in your account.", "Log out", async () => { if (store.get("push", "")) await alertsOff(); badge(0); CLOUD.logOut(); }); if (b.id === "nNew") setup(true); if (b.id === "nLocal") setup(); if (b.id === "nJoin") askCode(); if (b.id === "fAdd") addPal(); if (b.id === "aOn") alertsOn(b); if (b.id === "aOff") alertsOff(); if (b.id === "aTest") testAlert();
   if (k === "late") outOfTime(i); if (k === "open") openNet(i); if (k === "local") open(i); if (k === "ask") joinGame(i); if (k === "dare") setup(true, i);
-  if (k === "palok") CLOUD.okPal(i).then(() => toast(`You and ${palName(f)} are friends now`), oops); if (k === "palno") CLOUD.dropPal(i).catch(oops);
+  if (k === "palok") CLOUD.okPal(i).then(() => { toast(`You and ${palName(f)} are friends now`); CLOUD.nudge("pal", i); }, oops); if (k === "palno") CLOUD.dropPal(i).catch(oops);
   if (k === "pal" && f) { show(`<h2>${esc(palName(f))}</h2><p>${f.ok ? "You're friends." : "They haven't answered your friend request yet."}</p><div class="row"><button class="hit" id="pd">${f.ok ? "Remove friend" : "Take it back"}</button><button id="no">Close</button>${f.ok ? '<button class="go" id="pc">Challenge</button>' : ""}</div>`); $("no").onclick = () => dlg.close(); $("pd").onclick = () => ask(f.ok ? `Remove ${palName(f)}?` : "Take back the request?", f.ok ? "Games you've already started carry on." : "They won't see it any more.", "Remove", () => CLOUD.dropPal(i).catch(oops), "hit"); if (f.ok) $("pc").onclick = () => { dlg.close(); setup(true, other(f)); }; }
 });
 function addPal() {
@@ -1130,8 +1158,8 @@ function addPal() {
   $("ff").onsubmit = async (e) => { e.preventDefault(); $("fgo").disabled = true; const n = $("fn").value.trim();
     try { const p = NAME.test(n) ? await CLOUD.lookUp(n) : null; if (!p) return bad(`Nobody has the username "${n}". Check the spelling with your friend.`); if (p.uid === ME.uid) return bad("That's you!");
       const f = PALS.find((z) => other(z) === p.uid); if (f && f.ok) return bad(`You and ${p.name} are already friends.`); if (f && f.from === ME.uid) return bad(`${p.name} hasn't answered your request yet.`);
-      if (f) await CLOUD.okPal(f.id); else { const u = [ME.uid, p.uid].sort(); await CLOUD.askPal(u.join("_"), { uids: u, names: { [ME.uid]: ME.name, [p.uid]: p.name }, from: ME.uid, ok: false, at: Date.now() }); }
-      dlg.close(); toast(f ? `You and ${p.name} are friends now` : `Friend request sent to ${p.name}`); } catch (x) { bad(say(x)); } };
+      const u = [ME.uid, p.uid].sort(); if (f) await CLOUD.okPal(f.id); else { await CLOUD.askPal(u.join("_"), { uids: u, names: { [ME.uid]: ME.name, [p.uid]: p.name }, from: ME.uid, ok: false, at: Date.now() }); }
+      CLOUD.nudge("pal", u.join("_")); dlg.close(); toast(f ? `You and ${p.name} are friends now` : `Friend request sent to ${p.name}`); } catch (x) { bad(say(x)); } };
 }
 function pickName() { // someone with a login but no username yet
   show(`<form id="un"><h2>Pick a username</h2><div><input id="an" type="text" maxlength="15" autocapitalize="none" spellcheck="false" aria-label="Username" required><p class="mn">${NAMEHELP}</p></div><p class="note warn" id="aw" role="alert" hidden></p><button class="go">Save</button></form>`);
@@ -1171,14 +1199,14 @@ async function joinGame(code) {
   const gone = q.seats.filter((z) => z && !z.cpu && z.co).map((z) => z.co), fit = Object.keys(FP.CO).filter((k) => FP.fits(q.map, k, q.fog) && !gone.includes(k)); let co = "random";
   show(`<form id="jg"><h2>${dare ? `${esc(by)} challenges you!` : `Join ${esc(by)}`}</h2>${gist(q)}<div id="mapv">${preview(q.map, q.wild)}</div>${q.cmd ? `<fieldset><legend>Your hero</legend><p class="mn" id="jh">You find out who you got when the game starts.</p><div class="cog">${[...fit, "random"].map((k) => `<label class="pick"><input type="radio" name="co" value="${k}" ${k === "random" ? "checked" : ""}><svg viewBox="0 0 120 120" aria-hidden="true" ${k === "random" ? "" : `style="--t:${HUE[k][0][1]};--d:${HUE[k][0][2]}"`}><use href="#f_${k}"/></svg><span><b>${k === "random" ? "Random" : FP.CO[k].n}</b></span></label>`).join("")}</div></fieldset>` : ""}<div class="row">${dare ? '<button type="button" class="hit" id="jno">Reject</button>' : ""}<button type="button" id="no">${dare ? "Decide later" : "Cancel"}</button><button class="go" id="jgo">${dare ? "Accept" : "Join"}</button></div></form>`);
   $("no").onclick = () => dlg.close();
-  if (dare) $("jno").onclick = () => ask("Reject this challenge?", `${by} will see that you said no.`, "Reject", () => CLOUD.change(code, (o) => ({ seats: o.seats.map((z) => (z && z.ask === ME.uid ? null : z)), asked: o.asked.filter((u) => u !== ME.uid), no: [...(o.no || []), ME.name], updated: Date.now() })).then(() => toast("Challenge rejected"), (x) => toast(say(x))), "hit");
+  if (dare) $("jno").onclick = () => ask("Reject this challenge?", `${by} will see that you said no.`, "Reject", () => CLOUD.change(code, (o) => ({ seats: o.seats.map((z) => (z && z.ask === ME.uid ? null : z)), asked: o.asked.filter((u) => u !== ME.uid), no: [...(o.no || []), ME.name], updated: Date.now() })).then(() => { toast("Challenge rejected"); CLOUD.nudge("no", code); }, (x) => toast(say(x))), "hit");
   $("jg").onchange = (e) => { co = e.target.value; const c = FP.CO[co]; $("jh").innerHTML = c ? `${c.a} ${c.pn ? `<b>${c.pn}:</b> ${c.p} ` : ""}<b>${c.sn}:</b> ${c.sp}` : "You find out who you got when the game starts."; };
   $("jg").onsubmit = async (e) => { e.preventDefault(); $("jgo").disabled = true;
     try { await CLOUD.change(code, (o) => {
       const own = o.seats.findIndex((z) => z && z.ask === ME.uid), i = own >= 0 ? own : (o.team ? SEATS : [...o.seats.keys()]).find((n) => o.seats[n] === null) ?? -1; /* the place saved for you, or the first open one */ if (o.status !== "open" || i < 0) throw new Error("This game just filled up."); if (co !== "random" && o.seats.some((z) => z && !z.cpu && z.co === co)) throw new Error(`Someone just picked ${FP.CO[co].n}. Choose another hero.`);
       const seats = o.seats.map((z, n) => (n === i ? { uid: ME.uid, name: ME.name, cpu: false, co } : z)), f = { seats, uids: [...o.uids, ME.uid], asked: (o.asked || []).filter((u) => u !== ME.uid), updated: Date.now() };
       return seats.some(free_) ? f : { ...f, ...begin({ ...o, seats }) };
-    }); dlg.close(); toast("You're in!"); } catch (x) { $("jgo").disabled = false; toast(say(x)); } };
+    }); dlg.close(); toast("You're in!"); CLOUD.nudge("turn", code); } catch (x) { $("jgo").disabled = false; toast(say(x)); } };
 }
 function begin(o) { // the last place is filled: deal out the random heroes and set up the board
   const seats = o.seats.map((q) => ({ ...q })), free = Object.keys(FP.CO).filter((k) => FP.fits(o.map, k, o.fog) && !seats.some((q) => !q.cpu && q.co === k)), many = seats.filter((q) => q.cpu).length > 1;
@@ -1188,13 +1216,13 @@ function begin(o) { // the last place is filled: deal out the random heroes and 
 }
 async function host(o) { // o: map, team, fog, wild, cmd, lead, lvl, limit, seats. A place saved for a friend is {ask: their id, name}; null is for whoever has the link
   const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", id = [...crypto.getRandomValues(new Uint8Array(6))].map((v) => A[v % A.length]).join(""), asked = o.seats.filter((z) => z && z.ask), q = { v: 1, ev: FP.REV, host: ME.uid, uids: [ME.uid], asked: asked.map((z) => z.ask), no: [], status: "open", seq: 0, turn: "", deadline: 0, day: 1, win: null, why: "", doc: "", updated: Date.now(), ...o };
-  try { await CLOUD.create(id, q); if (asked.length) toast(`Challenge sent to ${names(asked.map((z) => z.name))}`); if (o.seats.includes(null)) lobby({ ...q, id }); } catch (e) { toast(say(e)); }
+  try { await CLOUD.create(id, q); if (asked.length) CLOUD.nudge("ask", id); if (asked.length) toast(`Challenge sent to ${names(asked.map((z) => z.name))}`); if (o.seats.includes(null)) lobby({ ...q, id }); } catch (e) { toast(say(e)); }
 }
 function lobby(q) {
   const url = location.origin + location.pathname + "?join=" + q.id, mine = q.host === ME.uid, gap = q.seats.filter((z) => !z).length, wait = q.seats.filter((z) => z && z.ask).map((z) => z.name), l = mine && gap ? pals().filter((f) => !q.uids.includes(other(f)) && !(q.asked || []).includes(other(f))) : [];
   show(`<h2>Waiting on ${esc(names([...wait, ...(gap ? [gap === 1 ? "1 more player" : gap + " more players"] : [])]))}</h2>${mine && (q.no || []).length ? `<p class="note warn">${esc(names(q.no))} said no.</p>` : ""}${gist(q)}<p>In so far: ${esc(names(q.seats.filter((z) => !free_(z)).map((z) => (z.cpu ? "the computer" : z.uid === ME.uid ? "you" : z.name))))}. The game starts by itself when everyone is in.</p>${l.length ? `<h3>Challenge a friend</h3><div class="row">${l.map((f) => `<button data-c="${esc(other(f))}">${esc(palName(f))}</button>`).join("")}</div>` : ""}${gap ? `<p>Or send a link. Code: <b class="code">${esc(q.id)}</b></p><button class="go" id="ls">Send the link</button>` : ""}<div class="row">${mine ? '<button class="hit" id="ld">Delete game</button>' : ""}<button id="no">Close</button></div>`);
   dlg.dataset.lobby = q.id; $("no").onclick = () => dlg.close();
-  $("din").querySelectorAll("[data-c]").forEach((b) => { b.onclick = () => { const f = PALS.find((z) => other(z) === b.dataset.c); b.disabled = true; CLOUD.change(q.id, (o) => { const i = (o.team ? SEATS : [...o.seats.keys()]).find((n) => o.seats[n] === null); if (i === undefined) throw new Error("There's no place left."); return { seats: o.seats.map((z, n) => (n === i ? { ask: b.dataset.c, name: palName(f), cpu: false } : z)), asked: [...o.asked, b.dataset.c], no: [], updated: Date.now() }; }).then(() => { dlg.close(); toast(`Challenge sent to ${palName(f)}`); }, (x) => toast(say(x))); }; });
+  $("din").querySelectorAll("[data-c]").forEach((b) => { b.onclick = () => { const f = PALS.find((z) => other(z) === b.dataset.c); b.disabled = true; CLOUD.change(q.id, (o) => { const i = (o.team ? SEATS : [...o.seats.keys()]).find((n) => o.seats[n] === null); if (i === undefined) throw new Error("There's no place left."); return { seats: o.seats.map((z, n) => (n === i ? { ask: b.dataset.c, name: palName(f), cpu: false } : z)), asked: [...o.asked, b.dataset.c], no: [], updated: Date.now() }; }).then(() => { dlg.close(); toast(`Challenge sent to ${palName(f)}`); CLOUD.nudge("ask", q.id); }, (x) => toast(say(x))); }; });
   if ($("ls")) $("ls").onclick = async () => { const text = `Join my Dragonmarch game! Tap the link, or use the code ${q.id}.`; try { if (navigator.share) await navigator.share({ title: "Dragonmarch", text, url }); else { await navigator.clipboard.writeText(text + " " + url); toast("Invite copied. Paste it in a text."); } } catch (e) { if (e.name !== "AbortError") prompt("Copy this link and send it to your friend:", url); } };
   if ($("ld")) $("ld").onclick = () => ask("Delete this game?", "Nobody will be able to join it.", "Delete", () => CLOUD.drop(q.id).catch((e) => toast(say(e))), "hit");
 }
@@ -1220,7 +1248,7 @@ async function send(g) { // hand the turn to the next player. If it can't be sen
   const d = g.doc; if (!d.on || !d.pend || g.sending) return; g.sending = true; g.stuck = false; const { on, seq, uid, me, pend, seen, ...body } = d, q = (MINE || []).find((z) => z.id === on) || {};
   try {
     await CLOUD.change(on, (o) => { if (o.seq !== seq || o.status !== "live") { const e = new Error("This game has moved on."); e.moved = true; throw e; } return { seq: seq + 1, status: d.status, turn: d.status === "live" ? d.seats[JSON.parse(d.cst).turn].uid : "", deadline: d.status === "live" && o.limit ? Date.now() + o.limit : 0, doc: JSON.stringify(body), day: d.day, win: d.win, why: d.why, updated: Date.now() }; });
-    d.seq = seq + 1; d.pend = 0; store.set(g.local, d);
+    d.seq = seq + 1; d.pend = 0; store.set(g.local, d); CLOUD.nudge("turn", on);
   } catch (e) { if (e.moved) { d.pend = 0; d.seq = -1; store.set(g.local, d); } else { g.stuck = true; if (G === g) toast("Your turn is saved but not sent. " + say(e)); setTimeout(() => { if (d.pend && !g.sending) send(g); }, 20000); } }
   g.sending = false; if (G === g) { panel(); heads(); } news();
 }
@@ -1251,13 +1279,13 @@ async function settle_(q) {
         Object.assign(d, { cst: start, tst: start, clog: "[]", uc: 0, lock: 0, day: s.day }); if (s.win !== null) Object.assign(d, { status: "done", win: s.win, why: s.why });
       }
       await CLOUD.change(q.id, (x) => { if (x.seq !== q.seq || x.status !== "live") throw new Error("They just took their turn."); return { seq: q.seq + 1, status: d.status, turn: d.status === "live" ? d.seats[s.turn].uid : "", deadline: d.status === "live" && x.limit ? Date.now() + x.limit : 0, doc: JSON.stringify(d), day: d.day, win: d.win, why: d.why, updated: Date.now() }; });
-      toast(d.status === "done" ? "The win is yours" : "They're out");
+      CLOUD.nudge("turn", q.id); toast(d.status === "done" ? "The win is yours" : "They're out");
     } catch (x) { toast(say(x)); }
 }
 function bootNet() {
   CLOUD.onUser((u) => { const same = ME && u && ME.uid === u.uid; ME = u;
     if (!same) { unMine.forEach((f) => f()); unMine = []; MINE = null; ASKS = []; PALS = []; netBad = ""; if (!u && G && G.doc.on) leave();
-      const bad = (e) => { netBad = say(e); MINE = MINE || []; netHome(); }; if (u) unMine = [CLOUD.mine((l) => { MINE = l; netBad = ""; news(); }, bad), CLOUD.asks((l) => { ASKS = l; netHome(); }, bad), CLOUD.pals((l) => { PALS = l; netHome(); }, bad)]; }
+      const bad = (e) => { netBad = say(e); MINE = MINE || []; netHome(); }; if (u) unMine = [CLOUD.mine((l) => { const first = !MINE; MINE = l; netBad = ""; news(); goGame(); if (first && store.get("push", "") === ME.uid && canPush() && Notification.permission === "granted") subscribe().catch(() => {}); }, bad), CLOUD.asks((l) => { ASKS = l; netHome(); }, bad), CLOUD.pals((l) => { PALS = l; netHome(); }, bad)]; }
     netHome(); if (u && !u.named) return pickName(); if (u && u.named) { nick.value = u.name; store.set("nick", u.name); } if (u && wantJoin && !dlg.open) joinGame(wantJoin); });
 }
 if (window.CLOUD) bootNet(); else { addEventListener("cloud", bootNet, { once: true }); setTimeout(() => { if (!window.CLOUD) { netBad = "Online play couldn't load. Check your internet, then reload the page."; netHome(); } }, 9000); }

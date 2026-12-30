@@ -16,7 +16,13 @@ let tell = () => {}, hold = false; const who = (u) => (u ? { uid: u.uid, name: u
 const nameRef = (n) => doc(db, "names", n.toLowerCase()), palRef = (id) => doc(db, "friends", id), many = (what, field, cb, bad, keep = () => true) => onSnapshot(query(collection(db, what), where(field, "array-contains", auth.currentUser.uid)), (q) => cb(q.docs.map((d) => ({ ...d.data(), id: d.id })).filter(keep)), bad);
 const claim = async (n) => { await setDoc(nameRef(n), { uid: auth.currentUser.uid, name: n }); await updateProfile(auth.currentUser, { displayName: n }); }; // a username belongs to one person: the rules refuse a second claim
 
+// The alert sender's address is kept in alerts.txt, next to the game
+let sender = null; const findSender = async () => { if (sender) return sender; const r = await fetch("alerts.txt", { cache: "no-store" }); if (!r.ok) throw 0; const m = /[a-z0-9.-]+\.workers\.dev/i.exec(await r.text()); if (!m) throw 0; return (sender = "https://" + m[0].toLowerCase() + "/"); };
+const pushRef = () => doc(db, "push", auth.currentUser.uid);
 window.CLOUD = {
+  pushKey: "BHonHRE1Wwc8WZXNlZeSiQ644lqYCRhsKI0RUrwPNWvrimVLl1sFrNO6rm-OJT2M-kh2vO7x-kt7brOGsMKiXYU",
+  async savePush(id, s) { const d = await getDoc(pushRef()), l = ((d.exists() && d.data().subs) || []).filter((z) => z.id !== id); if (s) l.push({ id, s, at: Date.now() }); await setDoc(pushRef(), { subs: l.slice(-5) }); }, // one entry for each device with alerts on
+  async nudge(kind, id = "") { try { const r = await fetch(await findSender(), { method: "POST", keepalive: true, body: JSON.stringify({ kind, id, token: await auth.currentUser.getIdToken() }) }); return (await r.json()).sent; } catch { return -1; } }, // asks the sender on Cloudflare to pass on an alert
   onUser(cb) { tell = () => cb(who(auth.currentUser)); return onAuthStateChanged(auth, (u) => { if (!hold) cb(who(u)); }); },
   async signUp(name, email, pw) { hold = true; try { await createUserWithEmailAndPassword(auth, email, pw); try { await claim(name); } catch {} } finally { hold = false; } tell(); }, // if the name was taken a moment ago, the game asks for another
   async claim(n) { await claim(n); tell(); },
