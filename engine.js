@@ -281,6 +281,29 @@
       start: [["rifle", 3, 1], ["rifle", 1, 3], ["scout", 3, 3], ["tank", 3, 2]],
     },
   };
+  // Campaign and tutorial maps, never offered in a normal game. H F A C P are the player's, X B R V N the same buildings for the rival
+  const duel = (name, note, rows, start, more = {}) => {
+    const mine = "HFACP", his = "XBRVN", sides = [{}, {}], put = (o, c, x, y) => (sides[o][c] = sides[o][c] || []).push([x, y]);
+    rows.forEach((row, y) => [...row].forEach((c, x) => { if (mine.includes(c)) put(0, c, x, y); else if (his.includes(c)) put(1, mine[his.indexOf(c)], x, y); }));
+    return { old: 1, flip: 1, name, note, full: rows.map((q) => q.replace(/[XBRVN]/g, (c) => mine[his.indexOf(c)])), sides, start, guards: [], ...more };
+  };
+  Object.assign(MAPS, {
+    school: duel("Training field", "Small", ["ff.m.f.mm", "f.C....fm", ".F.f..f..", ".H..c...X", "..=.....f", "f..==.f.m", "ff.f..fmm"], [["rifle", 3, 4, 0], ["tank", 2, 4, 0], ["tank", 7, 3, 1]]),
+    tale1: duel("Marlow's meadow", "Small", ["mm.f..fo.f.mm", "m.C..f..f...m", ".F.f..c...Vf.", ".H======f..B.", "....=m.m===.=", ".C..=m..m.=X.", "...f.=.f.....", ".f...=.....f.", "m..f..c..f..m", "mm.fo....f.mm"],
+      [["rifle", 2, 3, 0], ["rifle", 2, 5, 0], ["tank", 3, 4, 0], ["scout", 3, 2, 0], ["rifle", 9, 3, 1], ["rifle", 9, 5, 1], ["scout", 10, 6, 1]]),
+    tale2: duel("Pudding Town", "Small. A busy town in the middle", ["f..m..f..m...f", ".C.f.......fV.", ".F...====..B..", "f====c.c=..=f.", ".H..c...c===X.", "......o.......", ".C..c...c...V.", ".F...c.c....f.", "m...f...f...m.", ".f.m.....m.f.."],
+      [["rifle", 2, 3, 0], ["rifle", 3, 4, 0], ["rifle", 2, 5, 0], ["breacher", 3, 5, 0], ["rifle", 10, 3, 1], ["rifle", 10, 5, 1], ["tank", 11, 4, 1], ["scout", 11, 5, 1], ["breacher", 11, 3, 1]], { late: [0, 6000] }),
+    tale3: duel("Castle Rumble", "Small. Two roads to a well-defended castle", ["mmf..f..mm..fmm", "m.C...f....c..m", ".F..f....f..V..", ".=.....f....B..", "H===========X.f", ".=.f..m........", ".C=..mm.....V..", ".F=....f...f...", "f..==......c..m", "mf.o=.f..f..fmm"],
+      [["tank", 2, 3, 0], ["tank", 2, 5, 0], ["scout", 3, 4, 0], ["rifle", 1, 3, 0], ["rifle", 1, 5, 0], ["howitzer", 11, 5, 1], ["howitzer", 11, 2, 1], ["rifle", 10, 3, 1], ["rifle", 9, 6, 1], ["tank", 10, 4, 1]]),
+    tale4: duel("Whispering Woods", "Small. Mostly trees", ["fff.f.mff.fffff", "f.C.ff.f.ff.V.f", ".F.ff===ff..B..", ".H===ff======X.", "f.A=f.c.ff.=R.f", "ff.=.ff...f=.ff", "f.f.=..f...=f.f", ".C.f=.ff.f=.V..", "f.ff.c.ff.c.f..", "ff.f.ffm.fff.ff"],
+      [["rifle", 2, 3, 0], ["rifle", 3, 5, 0], ["tank", 3, 3, 0], ["flak", 2, 2, 0], ["rifle", 11, 2, 1], ["rifle", 11, 5, 1], ["scout", 11, 3, 1]], { late: [2000, 6000] }),
+    tale5: duel("Soggy Sound", "Medium. A wide bay with a bridge to the north", ["mf...f.....f..fm", "m.o.===bb===.c.m", "f...=fssss.f==.f", "...=hssssssh.==.", ".C.=sssssssss.V=", ".F=ssss.fsssss=B", "H===Psshc.hssN=X", "..=hssss.fssss=.", ".C.=sssssssss==V", "f..=.hsssssh=...", "mf..c.sssss.c..f", "mmf...ssss....fm"],
+      [["rifle", 2, 5, 0], ["rifle", 2, 7, 0], ["tank", 2, 4, 0], ["lander", 5, 6, 0], ["battleship", 4, 5, 0], ["rifle", 13, 4, 1], ["rifle", 13, 9, 1], ["tank", 14, 4, 1], ["cruiser", 12, 6, 1]]),
+    tale6: duel("Frostbite Hill", "Small. Snow, all day, every day", ["mmf.mm..f.mm.fm", "m.C..f.m....V.m", ".F.f...m==f..B.", ".H======c====X.", "..A.f=m..f..R..", "f....=.m......f", ".C..f.=..f..V..", ".f.c.=f...c..f.", "m..m.o..m.f..mm", "mmm..f.mm..fmmm"],
+      [["rifle", 2, 3, 0], ["rifle", 3, 5, 0], ["tank", 3, 4, 0], ["scout", 2, 2, 0], ["rifle", 12, 3, 1], ["rifle", 11, 5, 1], ["tank", 11, 4, 1], ["gunship", 12, 5, 1]], { snow: 1, late: [3000, 3000] }),
+    tale7: duel("Elbow Pass", "Small. Two narrow ways through the mountains", ["mmmmmmmmmmmmmmm", "mC.f.mmm.f..Vmm", "m.F...mf...B..m", ".H==========X.m", "m.=.m....m..=Bm", "mf=.mm.fmm.=f.m", "m.=.fmmmmf..=.m", "mC=...mm....V.m", "m.F........c..m", "mf.c.m..m.f..mm", "mmmmmmmmmmmmmmm"],
+      [["howitzer", 3, 3, 0], ["howitzer", 4, 8, 0], ["rifle", 4, 2, 0], ["rifle", 3, 7, 0], ["tank", 5, 3, 0], ["tank", 4, 7, 0], ["tank", 10, 3, 1], ["rifle", 9, 2, 1], ["rifle", 9, 8, 1], ["scout", 11, 4, 1]], { late: [1000, 4000] }),
+  });
   const crew = (id) => { const m = MAPS[id]; return m.sides ? m.sides.length : m.third ? 3 : m.quarter ? 4 : 2; }; // how many play on this map
   const TER = {
     ".": { n: "Plain", d: 1 }, f: { n: "Forest", d: 2 }, m: { n: "Mountain", d: 4 }, "=": { n: "Road", d: 0 },
@@ -453,7 +476,7 @@
   // After any fighting: drop broken captures, notice fallen commanders and see whether a side is wiped out
   function settle(s, ev) {
     for (const j of Object.keys(s.caps)) { const q = byId(s, s.caps[j].u); if (!q || idx(s, q.x, q.y) !== +j) delete s.caps[j]; }
-    if (s.lead) for (const o of left(s)) if (!s.down[o] && !led(s, o)) { s.down[o] = 3; ev.push({ e: "fell", o }); }
+    if (s.lead) for (const o of left(s)) if (!s.down[o] && !led(s, o)) { s.down[o] = 3; tick(s, o, "fell"); ev.push({ e: "fell", o }); }
     for (const o of left(s)) if (s.win === null && !s.units.some((q) => q.o === o)) knock(s, o, -1, "rout", ev);
   }
 
@@ -469,6 +492,7 @@
     if (s.order) s.funds = PURSE.map((v, o) => v - props(s, o) * 1000);
     if (lead) { s.lead = 1; s.down = cos.map(() => 0); for (const o of sides(s).reverse()) homecoming(s, o); }
     if (wild) { s.wild = 1; for (const [k, x, y] of copies(map, MAPS[map].guards)) s.units.push({ id: s.nid++, k, o: -1, x, y, hx: x, hy: y, hp: 100, d: 0 }); }
+    s.t = cos.map(() => ({ buy: {}, bad: {}, prop: [] }));
     income(s);
     if (fog) s.fog = 1;
     if (naval(map)) s.sub = 1;
@@ -674,12 +698,24 @@
     return healed;
   }
   function finish(s, w, why) { s.win = w; s.why = why; }
+  const tick = (s, o, k, n = 1) => { const q = s.t && s.t[o]; if (q) q[k] = (q[k] || 0) + n; };
+  const castle = (s, o) => { const g = grid(s.map), i = g.t.findIndex((t, n) => t === "H" && g.own[n] === o); return [i % g.w, Math.floor(i / g.w)]; };
+  function fallen(s, a, d) { // side d.o has just lost d to a
+    if (!s.t || d.o < 0 || a.o === d.o) return; const g = grid(s.map), fly = U[d.k].t === "air";
+    tick(s, d.o, "lost"); if (a.o < 0) return tick(s, d.o, "guard"); if (d.k === "lord") return;
+    if (fly && ["missile", "flak", "cruiser", "fighter"].includes(a.k)) tick(s, d.o, "shot"); if (s.turn === d.o) return; // the rest is about where a unit was left standing
+    if (U[d.k].r && dist(a.x, a.y, d.x, d.y) === 1) tick(s, d.o, "caught");
+    if (!fly && !sea(d.k) && TER[g.t[d.y * g.w + d.x]].d < 2) tick(s, d.o, "open");
+    const [hx, hy] = castle(s, d.o), far = Math.min(...sides(s).filter((q) => foe(s, q, d.o)).map((q) => dist(d.x, d.y, ...castle(s, q)))), near = s.units.filter((q) => q !== d && !foe(s, q.o, d.o) && dist(q.x, q.y, d.x, d.y) <= 2).length;
+    if (far < dist(d.x, d.y, hx, hy) && near < 2) { tick(s, d.o, "alone"); if (s.day <= 7) tick(s, d.o, "rush"); }
+  }
   function strike(s, a, d, ev, part, back) {
     const n = damage(s, a, d, rnd(s, 10) - (low(s, a) ? rnd(s, 10) : 0), part, back), before = hp10(d); d.hp -= n;
     const lost = (before - Math.max(0, hp10(d))) * U[d.k].c / 10;
     for (const [q, n] of [[a.o, lost], [d.o, lost / 2]]) if (q >= 0) s.meter[q] = Math.min(need(s, q), s.meter[q] + n); // full value for damage dealt, half for damage taken
     ev.push({ e: "hit", a: a.id, v: d.id, ax: a.x, ay: a.y, vx: d.x, vy: d.y, n: before - Math.max(0, hp10(d)), dead: d.hp <= 0 });
     if (lair(d) && a.o === s.turn && !back) d.sore = 1; // attacked this round: no healing
+    if (d.hp <= 0) fallen(s, a, d);
     if (d.hp <= 0) s.units = s.units.filter((u) => u !== d);
     if (d.hp <= 0 && d.o === -1) { // a beaten guard joins whoever beat it, at full health, and can act from that side's next turn
       const u = { id: s.nid++, k: d.k, o: a.o, x: d.x, y: d.y, hp: 100, d: 1 }; s.units.push(u); ev.push({ e: "won", u: u.id, k: u.k, o: u.o, x: u.x, y: u.y });
@@ -725,7 +761,7 @@
       }
       if (X !== u.x || Y !== u.y) ev.push({ e: "move", u: u.id, k: u.k, o: me, path });
       u.x = X; u.y = Y; u.d = 1; i = idx(s, X, Y);
-      if (lurker) { ev.push({ e: "trap", x: X, y: Y }); if (AMBUSH && springs(s, lurker, u)) strike(s, lurker, u, ev, AMBUSH); }
+      if (lurker) { ev.push({ e: "trap", x: X, y: Y }); tick(s, me, "amb"); if (g.t[idx(s, lurker.x, lurker.y)] === "f") tick(s, me, "woods"); if (AMBUSH && springs(s, lurker, u)) strike(s, lurker, u, ev, AMBUSH); }
       if (block <= 0 && a.do === "load") {
         s.units = s.units.filter((q) => q !== u); (other.cargo = other.cargo || []).push(u); ev.push({ e: "load", u: u.id, x: X, y: Y });
       } else if (block <= 0 && other) {
@@ -741,7 +777,10 @@
         }
         u.cargo = u.cargo.filter((w) => !out.includes(w));
       }
-      if (block <= 0 && v) fight(s, u, v, ev);
+      if (block <= 0 && v) {
+        const h0 = u.hp, h1 = v.hp; fight(s, u, v, ev);
+        if (s.t && v.o >= 0) { tick(s, me, "hits"); if (h0 <= 40) tick(s, me, "weak"); const paid = (h0 - Math.max(0, u.hp)) * U[u.k].c, dealt = (h1 - Math.max(0, v.hp)) * U[v.k].c; if (paid > dealt * 1.2 && h0 - u.hp >= 15) { const q = s.t[me].bad, k = u.k + ">" + v.k; q[k] = (q[k] || 0) + 1; } }
+      }
       delete u.a2;
       if (again && block <= 0 && u.hp > 0) { u.a2 = 1; if (targets(s, u, u.x, u.y).length) u.d = 0; else delete u.a2; }
       if (block <= 0 && a.do === "cap") {
@@ -757,6 +796,7 @@
       if (s.funds[me] < c) bad("Not enough funds");
       if (tally(s, me) >= MAXU) bad("Unit limit reached");
       s.funds[me] -= c; s.units.push({ id: s.nid++, k: a.k, o: me, x: a.x, y: a.y, hp: 100, d: 1 });
+      if (s.t) s.t[me].buy[a.k] = (s.t[me].buy[a.k] || 0) + 1;
       ev.push({ e: "buy", u: s.nid - 1, x: a.x, y: a.y });
     } else if (a.t === "pow") {
       if (!s.co[me]) bad("This game has no heroes");
@@ -775,6 +815,12 @@
       if (big && s.co[me] === "rhys") for (const u of s.units) if (u.o === me && !onFoot(u.k)) { u.d = 0; delete u.a2; }
       ev.push({ e: "pow", o: me, sup: big, ...(co === "malgrin" ? { x: a.x, y: a.y } : {}) });
     } else if (a.t === "end") {
+      if (s.t) { // how the turn was left
+        tick(s, me, "turns"); if (s.co[me] && led(s, me) && !s.pow[me] && s.meter[me] >= need(s, me) && !(CO[s.co[me]].once && (s.spent || [])[me])) tick(s, me, "held");
+        if (s.funds[me] >= 7000 && tally(s, me) < MAXU && g.t.some((t, i) => "FAP".includes(t) && s.own[i] === me && !at(s, i % g.w, Math.floor(i / g.w)))) tick(s, me, "rich");
+        const l = s.units.filter((u) => u.o === me && armed(u.k)); tick(s, me, "had", l.length); tick(s, me, "idle", l.filter((u) => !u.d).length);
+        if (s.t[me].prop.length < 12) s.t[me].prop.push(props(s, me));
+      }
       for (const u of s.units) if (u.o === me && u.hp > 1 && U[u.k].t !== "air" && g.t[idx(s, u.x, u.y)] === "e") { u.hp = Math.max(1, u.hp - 10); ev.push({ e: "burn", u: u.id, x: u.x, y: u.y }); } // standing in a fire
       if (s.wild) { guards(s, me, ev); if (s.win !== null) { s.n++; return ev; } }
       pass(s, ev);
@@ -941,5 +987,5 @@
   }
   const think = (s, level) => (level === "easy" ? basic(s, EASY) : level === "hard" ? hard(s) : basic(s));
 
-  root.FP = { lair, coOf, snowing, METEOR, needReg, fits, weather, guard, price, shop, ranged, melee, costOf, taken, offered, skies, foe, crew, copies, alive, left, WATCH, HIDE, ARMOR, ridden, led, clearTiles, CLASS, armed, onFoot, gridId, REV, around, dist, sea, land, home, naval, veiled, takes, tally, dropTiles, SIGHT, seenTiles, notices, sees, MAPS, TER, U, CO, ORDER, need, capNeed, grid, newGame, act, think, reach, pathTo, canStop, targets, forecast, at, byId, moveOf, rangeOf, capRate, props, hp10, foot };
+  root.FP = { castle, lair, coOf, snowing, METEOR, needReg, fits, weather, guard, price, shop, ranged, melee, costOf, taken, offered, skies, foe, crew, copies, alive, left, WATCH, HIDE, ARMOR, ridden, led, clearTiles, CLASS, armed, onFoot, gridId, REV, around, dist, sea, land, home, naval, veiled, takes, tally, dropTiles, SIGHT, seenTiles, notices, sees, MAPS, TER, U, CO, ORDER, need, capNeed, grid, newGame, act, think, reach, pathTo, canStop, targets, forecast, at, byId, moveOf, rangeOf, capRate, props, hp10, foot };
 })(typeof window === "undefined" ? globalThis : window);
