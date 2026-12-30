@@ -28,7 +28,7 @@ input[type=text]{width:100%;min-height:48px;border:2px solid var(--ink);border-r
 <style>
 #home{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .poster{position:relative;margin:0 calc(50% - 50vw);overflow:hidden;background:#ffdf7a;padding-top:env(safe-area-inset-top)}
-.poster svg{display:block;width:100%;height:clamp(250px,42vh,360px)}
+.poster svg{--ph:clamp(250px,42vh,360px);display:block;width:100%;max-width:calc(var(--ph)*4/3);height:var(--ph);margin:0 auto;overflow:visible}
 .poster h1{position:absolute;left:max(20px,calc(50vw - 364px));top:calc(22px + env(safe-area-inset-top));font-size:clamp(36px,11.4vw,76px)}
 .poster p{position:absolute;left:max(22px,calc(50vw - 362px));top:calc(26px + clamp(36px,11.4vw,76px) + env(safe-area-inset-top));font-weight:800;max-width:17em}
 claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top))}
@@ -51,9 +51,11 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
   <div class="poster">
     <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle cx="318" cy="92" r="44" fill="#fff3c4"/>
-      <path d="M0 190q60-46 130-22t130-14 140 8v138H0z" fill="#f2a93b"/>
-      <path d="M0 222q90-44 190-12t210-22v112H0z" fill="#8fae3c"/>
-      <path d="M0 254q120-34 230-8t170-12v66H0z" fill="#5f8a34"/>
+      <!-- the hills carry on to both sides, for screens wider than the picture -->
+      <path fill="#f2a93b" d="M1 190q-60 46-160 20t-180-10-220 14-300-10-300 6V301H1zM399 162q60 34 160 14t200-10 240 12 260-6 300 4V301H399z"/><path d="M0 190q60-46 130-22t130-14 140 8v138H0z" fill="#f2a93b"/>
+      <path fill="#8fae3c" d="M1 222q-70 34-170 8t-200 4-240-10-260 8-300-4V301H1zM399 188q60-30 160-4t200 8 240-12 260 10 300-4V301H399z"/><path d="M0 222q90-44 190-12t210-22v112H0z" fill="#8fae3c"/>
+      <path fill="#5f8a34" d="M1 254q-80 23-190 4t-220-6-240 8-240-4-300 6V301H1zM399 234q50-30 150-8t220 6 240-10 260 8 300-4V301H399z"/><path d="M0 254q120-34 230-8t170-12v66H0z" fill="#5f8a34"/>
+      <path fill="#3f6a2c" d="M-70 262l15-37 15 37zM-49 266l12-29 12 29zM-205 264l14-34 14 34zM-340 258l16-38 16 38zM-316 262l12-28 12 28zM448 240l14-34 14 34zM560 238l15-36 15 36zM582 242l12-28 12 28zM720 246l14-33 14 33z"/>
       <g fill="#3f6a2c"><path d="M28 236l14-34 14 34zM48 242l12-28 12 28zM352 226l13-32 13 32zM372 232l11-26 11 26z"/></g>
       <path d="M150 300q34-30 76-40t62-44l12 2q-14 36-56 50t-46 32z" fill="#e9d59a"/>
       <g class="s-1" stroke-linejoin="round"><use href="#bH" x="238" y="112" width="120" height="120"/></g>
