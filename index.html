@@ -4,7 +4,7 @@
 <meta name="description" content="Dragonmarch, a medieval turn-based tactics game. Play the computer, pass one phone around, or play friends online.">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dragonmarch"><meta name="theme-color" content="#1c1b2e">
-<style>.code{font-size:30px;letter-spacing:.14em}input[type=email],input[type=password]{width:100%;min-height:52px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px}#home .big{max-width:7.5em}.al{border:3px solid var(--ink)}.al .row{flex-wrap:nowrap}.num{display:inline-block;min-width:1.5em;padding:0 .35em;border-radius:1em;background:var(--ember);color:#fff;text-align:center;font-size:.8em}mark{background:var(--ember);color:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap}.pals{display:grid;gap:8px}.pal{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 6px 6px 14px}.pal .pn{flex:1;text-align:left;background:none;padding-left:0;overflow-wrap:anywhere}.pal small{padding-right:10px}#fAdd,#fInv{background:#fff}.wide{min-height:62px;font-size:21px}#alerts:empty,#lists:empty,#more:empty{display:none}.fold{background:#ffe9a8;border-radius:14px}#more{display:grid;gap:10px}.fold summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 16px;cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary b{flex:1}.fold summary::after{content:"";width:9px;height:9px;margin:-4px 2px 0 4px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}.fold[open] summary::after{transform:rotate(225deg);margin-top:5px}.fb{display:grid;gap:8px;padding:2px 10px 10px}.fb>button{background:#fff}</style>
+<style>.code{font-size:30px;letter-spacing:.14em}input[type=email],input[type=password]{width:100%;min-height:52px;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 14px}#home .big{max-width:7.5em}.al{border:3px solid var(--ink)}.al .row{flex-wrap:nowrap}.num{display:inline-block;min-width:1.5em;padding:0 .35em;border-radius:1em;background:var(--ember);color:#fff;text-align:center;font-size:.8em}mark{background:var(--ember);color:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap}.pals{display:grid;gap:8px}.pal{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:6px 6px 6px 14px}.pal .pn{flex:1;text-align:left;background:none;padding-left:0;overflow-wrap:anywhere}.pal small{padding-right:10px}#fAdd,#fInv{background:#fff}.wide{min-height:62px;font-size:21px}#alerts:empty,#lists:empty,#more:empty{display:none}.fold{background:#ffe9a8;border-radius:14px}.fold summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 16px;cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary b{flex:1}.fold summary::after{content:"";width:9px;height:9px;margin:-4px 2px 0 4px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}.fold[open] summary::after{transform:rotate(225deg);margin-top:5px}.fb{display:grid;gap:8px;padding:2px 10px 10px}.fb>button{background:#fff}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@400;500;800&display=swap">
 <style>
@@ -28,9 +28,9 @@ input[type=text]{width:100%;min-height:48px;border:2px solid var(--ink);border-r
 <style>
 #home{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .poster{position:relative;margin:0 calc(50% - 50vw);overflow:hidden;background:#ffdf7a;padding-top:env(safe-area-inset-top)}
-.poster svg{--ph:clamp(250px,42vh,360px);display:block;width:100%;max-width:calc(var(--ph)*4/3);height:var(--ph);margin:0 auto;overflow:visible}
-.poster h1{position:absolute;left:max(20px,calc(50vw - 364px));top:calc(22px + env(safe-area-inset-top));font-size:clamp(36px,11.4vw,76px)}
-.poster p{position:absolute;left:max(22px,calc(50vw - 362px));top:calc(26px + clamp(36px,11.4vw,76px) + env(safe-area-inset-top));font-weight:800;max-width:17em}
+.poster svg{--ph:clamp(205px,27vh,260px);display:block;width:100%;max-width:calc(var(--ph)*4/3);height:var(--ph);margin:0 auto;overflow:visible}
+.poster h1{position:absolute;left:max(18px,calc(50vw - 364px));top:calc(14px + env(safe-area-inset-top));font-size:clamp(34px,9.400vw,46px)}#gear{position:absolute;right:max(14px,calc(50vw - 364px));top:calc(12px + env(safe-area-inset-top));width:48px;height:48px;min-height:0;padding:0;display:grid;place-items:center;background:#fff;border:2.500px solid var(--ink);border-radius:14px}#gear svg{width:28px;height:28px;max-width:none;fill:var(--ink)}#more{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}#more button{min-height:56px}.pane{display:grid;gap:8px}.pane h3{margin:12px 0 0}.pane .game{width:100%}.pane .sw.solo{padding:4px 0}.pane>button{width:100%}.pane>#pclose{margin-top:8px}.seas{display:grid;gap:10px}.seas h3{margin:12px 0 0}.seas .mn{margin:0}.note button{background:#fff}.note .row{margin:0}.note>button{width:100%;margin-top:8px}
+.poster p{position:absolute;left:max(20px,calc(50vw - 362px));top:calc(18px + clamp(34px,9.400vw,46px) + env(safe-area-inset-top));font-weight:800;font-size:15px;max-width:11em}@media(max-width:699px){.poster p:not(.hi){display:none}}
 claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top))}
 #home section{margin-top:26px;display:grid;gap:10px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .go{grid-column:1/-1;min-height:58px;font-size:19px}
@@ -63,15 +63,14 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
       <g class="s0"><use href="#rifle" x="20" y="222" width="54" height="54"/><use href="#tank" x="66" y="158" width="126" height="126"/></g>
     </svg>
     <h1>Dragonmarch</h1><p>Lead your knights, take their castle.</p>
+    <button id="gear" aria-label="Settings"><svg viewBox="-14 -14 28 28" aria-hidden="true"><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(0)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(45)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(90)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(135)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(180)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(225)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(270)"/><rect x="-3" y="-13" width="6" height="7" rx="1.500" transform="rotate(315)"/><circle r="9"/><circle r="4" fill="#fff"/></svg></button>
   </div>
   <section id="alerts" aria-live="polite"></section>
+  <section id="lists"></section>
   <section id="learn" hidden></section>
   <section id="nameBox" hidden><label for="nick"><b>Your name in games</b></label><input id="nick" type="text" maxlength="18" autocomplete="nickname" placeholder="Shown on your side of the board"></section>
   <section id="net"></section>
-  <section id="lists"></section>
   <section id="more"></section>
-  <section id="rec"></section>
-  <section id="season"></section>
 </main>
 
 <style>
@@ -159,7 +158,7 @@ dl{margin:0;display:grid;gap:8px}dt{font-weight:800}dd{margin:0}
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<script src="engine.js?v=3a659bb6"></script><script src="seasons.js?v=10e5b9a7"></script><script type="module" src="cloud.js?v=867c852c"></script>
+<script src="engine.js?v=3a659bb6"></script><script src="seasons.js?v=9c135ad2"></script><script type="module" src="cloud.js?v=867c852c"></script>
 <script>
 {
 // ---------- art: every unit drawn on a 40 x 40 tile; --t and --d are the side's colour and its shade ----------
@@ -393,7 +392,7 @@ return [DB,{f1,f2,dot}]; })();
 for (const k in FINE) bld[k] += FINE[k];
 const $ = (i) => document.getElementById(i), esc = (v) => String(v).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 $("defs").innerHTML = Object.entries({ ...ART, ...Object.fromEntries(Object.entries(bld).map(([k, v]) => ["b" + k, v])) }).map(([k, v]) => `<symbol id="${k}" viewBox="0 0 40 40" overflow="visible">${v}</symbol>`).join("") + '<symbol id="f_random" viewBox="0 0 120 120"><path d="M0 0h120v120H0z" fill="#4a4870"/><path d="M41 45q1-19 20-19 20 1 20 18 0 11-11 17-9 5-9 14" fill="none" stroke="#1c1b2e" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 45q1-19 20-19 20 1 20 18 0 11-11 17-9 5-9 14" fill="none" stroke="#ffc62e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="61" cy="95" r="9.500" fill="#1c1b2e"/><circle cx="61" cy="95" r="5.500" fill="#ffc62e"/></symbol>' + Object.entries(FACE).map(([k, v]) => `<symbol id="f_${k}" viewBox="0 0 120 120">${v}</symbol>`).join("");
-SEASON.start({ U: FP.U, redraw: (ground) => { try { if (ground && G && !$("play").hidden) { G.white = null; sky(); } } catch {} } });
+SEASON.start({ U: FP.U, redraw: (ground) => { try { if (ground && G && !$("play").hidden) { G.white = null; sky(); } } catch {} }, changed: () => { try { freshPane(); } catch {} } });
 const pic = (k, o) => `<svg class="s${o}" viewBox="0 0 40 40" aria-hidden="true"><use href="#${k}"/></svg>`;
 const look = (u, co) => (u.k === "lord" ? "lord_" + co : FP.ridden(u) ? "ridden_" + (u.k === "fighter" ? "mage" : co) : u.k), mug = (u) => pic(look(u, G.s.co[u.o]), FP.lair(u) ? "-1 wyrm" : u.o);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), copy = (o) => JSON.parse(JSON.stringify(o));
@@ -403,7 +402,7 @@ const mem = {}; // used if this browser won't keep data
 const store = { get(k, d) { try { const v = localStorage.getItem("fp-" + k); if (v !== null) return JSON.parse(v); } catch {} return k in mem ? mem[k] : d; }, set(k, v) { mem[k] = v; try { localStorage.setItem("fp-" + k, JSON.stringify(v)); } catch {} } };
 let toastT; const toast = (t) => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toastT); toastT = setTimeout(() => ($("toast").hidden = true), 3200); };
 const dlg = $("dlg"); dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-function show(html) { $("din").innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
+function show(html) { delete dlg.dataset.pane; $("din").innerHTML = html; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 function ask(title, text, yes, fn, cls = "go") {
   show(`<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button id="no">Cancel</button><button class="${cls}" id="yes">${esc(yes)}</button></div>`);
   $("no").onclick = () => dlg.close(); $("yes").onclick = () => { dlg.close(); fn(); };
@@ -816,6 +815,19 @@ function sky() { const w = FP.snowing(G.s); if (w) SEASON.weather(G.s, w); if (w
 function builds() { const g = FP.grid(G.s.map); $("blds").innerHTML = houses(g, ownerAt) + (marks() ? g.t.map((c, i) => { const o = FP.TER[c].p ? ownerAt(i) : -1; return o >= 0 && o !== null ? `<g class="s${o}" transform="translate(${mx(i % g.w, Math.floor(i / g.w))} ${my(Math.floor(i / g.w))}) scale(${HR / 36})">${band(o)}</g>` : ""; }).join("") : ""); }
 // ---------- symbols for anyone who finds the colors hard to tell apart: a band in the bottom point of the tile, with a shape for each player ----------
 const SHAPES = [["star", "M0-9L2.300-3.200 8.600-2.800 3.700 1.200 5.300 7.300 0 3.900-5.300 7.300-3.700 1.200-8.600-2.800-2.300-3.200Z"], ["square", "M-6-6H6V6H-6Z"], ["triangle", "M0-7.500L7.200 6H-7.200Z"], ["circle", "M0-7A7 7 0 1 0 .01-7Z"]];
+// ---- pop-ups from the home screen: settings, your record and, online, friends
+const PANES = {
+  set: () => `<h2>Settings</h2>${typeof accountHtml === "function" ? accountHtml() : ""}<label class="sw solo" for="mkS"><span><b>Color-blind symbols</b><small>A shape for each player on their units and buildings. Yours is the star.</small></span><input type="checkbox" role="switch" id="mkS" ${marks() ? "checked" : ""}></label>${SEASON.html()}`,
+  rec: () => { const c = recordNow(); return `<h2>Your record</h2><div class="fb">${c.body}</div>${c.over ? `<h3>Finished games</h3>${c.over}` : ""}`; },
+};
+let paneWas = "";
+const paneHtml = (k) => `<div class="pane">${PANES[k]()}<button id="pclose">Close</button></div>`;
+function openPane(k) { paneWas = paneHtml(k); show(paneWas); dlg.dataset.pane = k; }
+function freshPane() { const k = dlg.dataset.pane; if (!k || !dlg.open) return; const h = paneHtml(k); if (h === paneWas) return; paneWas = h; const y = dlg.scrollTop, id = (document.activeElement || {}).id; $("din").innerHTML = h; dlg.scrollTop = y; if (id && $(id)) $(id).focus({ preventScroll: true }); } // keep it up to date while it's open
+$("gear").onclick = () => openPane("set");
+dlg.addEventListener("click", (e) => { if (e.target.id === "pclose") dlg.close(); });
+dlg.addEventListener("change", (e) => { if (e.target.id === "mkS") { store.set("marks", e.target.checked); paneWas = paneHtml("set"); } });
+$("home").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.id === "bRec") openPane("rec"); });
 const marks = () => !!store.get("marks", false);
 const onePhone = () => !G.doc.on && G.doc.seats.filter((q) => !q.cpu).length > 1;
 const shapeOf = (o) => { const l = G.s.team ? SEATS : turnsOf(G.s), me = onePhone() ? l[0] : mySeat(); return SHAPES[[me, ...l.filter((q) => q !== me)].indexOf(o)]; }; // you are always the star. Sharing a phone, player 1 is, so the shapes don't swap every turn
@@ -1332,23 +1344,25 @@ function wonText(q) { const w = q.seats[q.win]; return sideWon(q, q.seats.findIn
 const results = () => (MINE || []).filter((q) => q.status === "done" && q.win !== null && q.win !== undefined).map((q) => { // finished online games, for your record
   const i = q.seats.findIndex((z) => z && z.uid === ME.uid), d = teams(q), win = sideWon(q, i, d), vs = q.seats.map((z, k) => (!z || !z.uid || z.cpu || k === i || (d && d[k] === d[i]) ? null : win ? [z.uid, z.name, true] : sideWon(q, k, d) ? [z.uid, z.name, false] : null)).filter(Boolean); // with more than two sides, only the winner has beaten you
   return { win, co: q.cmd && i >= 0 ? q.seats[i].co : "", at: +q.updated || 0, vs }; });
-const FOLD = {}; // which lists are open on the home screen
-const fold = (k, name, note, body, open = false) => `<details class="fold" data-f="${k}" ${(FOLD[k] ?? open) ? "open" : ""}><summary><b>${name}</b><span>${note}</span></summary><div class="fb">${body}</div></details>`;
-$("home").addEventListener("click", (e) => { const m = e.target.closest("summary"); if (m) FOLD[m.parentNode.dataset.f] = !m.parentNode.open; });
+
+PANES.pals = () => { const l = pals(), out = PALS.filter((f) => !f.ok && f.from === ME.uid), act = (k, id) => `data-a="${k}" data-i="${esc(id)}"`; return `<h2>Friends</h2>${l.length || out.length ? `<div class="pals">${l.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><button class="go" ${act("dare", other(f))}>Challenge</button></div>`).join("")}${out.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><small>Hasn't answered yet</small></div>`).join("")}</div>` : "<p>Add a friend by their username, then you can challenge them any time. Not signed up yet? Invite them.</p>"}<div class="row"><button id="fAdd">Add a friend</button><button id="fInv">Invite a friend</button></div>`; };
+function accountHtml() { if (!window.CLOUD) return ""; return ME ? `<div class="row"><span class="grow">Logged in as <b>${esc(ME.name)}</b></span><button id="nOut">Log out</button></div>${alertBox()}` : `<div class="row"><span class="grow">You're not logged in</span><button id="nIn">Log in or sign up</button></div>`; }
+let overHtml = "";
+const recordNow = () => ({ ...recordBox(ME && window.CLOUD ? results() : []), over: overHtml });
+
 function netHome() {
-  const box = $("net"); if (!box) return; const h = [], M = [], A = [], act = (k, id) => `data-a="${k}" data-i="${esc(id)}"`;
+  const box = $("net"); if (!box) return; const h = [], A = [], top = new Set(), act = (k, id) => `data-a="${k}" data-i="${esc(id)}"`;
   const mine_ = (q, unit) => { const i = seat(q), z = q.seats[i], d = z && z.rnd && q.day === 1 && store.get("on_" + q.id, null); return heroPic(z, q.cmd, unit, i, z && z.rnd && q.day === 1 && (!d || d.seats[i].rnd)); };
   const card = (icon, o, b, t, go, at) => `<button class="game al" ${at}>${typeof icon === "object" ? icon.p : pic(icon, o)}<span><b>${esc(b)}</b><small>${esc(t)}</small></span><span class="big">${go}</span></button>`, mapOf = (q) => (FP.MAPS[q.map] || {}).name || "", seat = (q) => Math.max(0, q.seats.findIndex((z) => z && z.uid === ME.uid)), rivals = (q) => names(q.seats.filter((z) => !z || z.uid !== ME.uid).map((z) => (!z ? "an open place" : z.cpu ? "the computer" : z.name)));
   // ---- alerts: anything waiting for you, at the top
   if (ME) {
     PALS.filter((f) => !f.ok && f.from !== ME.uid).forEach((f) => A.push(`<div class="game al">${pic("rifle", 0)}<span><b>${esc(palName(f))} wants to be friends</b></span><span class="row"><button ${act("palno", f.id)}>No</button><button class="go" ${act("palok", f.id)}>Accept</button></span></div>`));
     ASKS.forEach((q) => A.push(card("tank", 0, `${(q.seats.find((z) => z && z.uid === q.host) || {}).name || "A friend"} challenges you!`, `${mapOf(q)}${q.limit ? `, ${LIMITS.find((l) => l[0] === q.limit)?.[1] || "limited time"} per turn` : ""}`, "Answer", act("ask", q.id))));
-    (MINE || []).filter(yours).forEach((q) => A.push(card({ p: mine_(q, "tank") }, 0, `Your turn against ${rivals(q)}`, `${mapOf(q)}, day ${+q.day}${q.deadline ? ", " + timeLeft(q) : ""}`, "Play", act("open", q.id))));
-    (MINE || []).filter((q) => late(q) && !seen_().includes(lateKey(q))).forEach((q) => A.push(card({ p: mine_(q, "tank") }, 0, `${(q.seats.find((z) => z && z.uid === q.turn) || {}).name} ran out of time`, `${mapOf(q)}, day ${+q.day}`, "Decide", act("late", q.id))));
-    (MINE || []).filter((q) => q.host === ME.uid && q.status === "open" && (q.no || []).length).forEach((q) => A.push(card({ p: mine_(q, "scout") }, 0, `${names(q.no)} said no to your game`, `${mapOf(q)}. Tap to invite someone else`, "See", act("open", q.id))));
-    (MINE || []).filter((q) => q.status === "done" && !seen_().includes(q.id)).forEach((q) => A.push(card({ p: mine_(q, "lord") }, 0, `${wonText(q)} against ${rivals(q)}`.replace(/^(.*) won against .*$/, (m, w) => (w === "You" ? m : `${w} won your game`)), `${mapOf(q)}${q.why === "time" ? ". Time ran out" : ""}`, "See", act("open", q.id))));
+    (MINE || []).filter((q) => late(q) && !seen_().includes(lateKey(q))).forEach((q) => top.add(q.id) && A.push(card({ p: mine_(q, "tank") }, 0, `${(q.seats.find((z) => z && z.uid === q.turn) || {}).name} ran out of time`, `${mapOf(q)}, day ${+q.day}`, "Decide", act("late", q.id))));
+    (MINE || []).filter((q) => q.host === ME.uid && q.status === "open" && (q.no || []).length).forEach((q) => top.add(q.id) && A.push(card({ p: mine_(q, "scout") }, 0, `${names(q.no)} said no to your game`, `${mapOf(q)}. Tap to invite someone else`, "See", act("open", q.id))));
+    (MINE || []).filter((q) => q.status === "done" && !seen_().includes(q.id)).forEach((q) => top.add(q.id) && A.push(card({ p: mine_(q, "lord") }, 0, `${wonText(q)} against ${rivals(q)}`.replace(/^(.*) won against .*$/, (m, w) => (w === "You" ? m : `${w} won your game`)), `${mapOf(q)}${q.why === "time" ? ". Time ran out" : ""}`, "See", act("open", q.id))));
   }
-  const ai = saved("ai"); if (ai && ai.status === "live") A.push(card({ p: slotPic("ai", ai, JSON.parse(ai.cst)) }, 0, "Your turn against the computer", `${FP.MAPS[ai.map].name}, day ${+ai.day}`, "Play", act("local", "ai")));
+  const ai = saved("ai"), turns = (MINE || []).filter(yours).length + (ai && ai.status === "live" ? 1 : 0); // these show in the list of games
   $("alerts").innerHTML = A.length ? `<h2>Waiting for you <span class="num">${A.length}</span></h2>${A.join("")}` : "";
   // ---- online: log in, start, friends
   h.push(`<button class="go wide" id="nNew" ${window.CLOUD ? "" : "disabled"}>Play a friend</button><button class="wide" id="nLocal">Play on this ${gadget()}</button>`);
@@ -1356,23 +1370,20 @@ function netHome() {
   else if (!ME) h.push(`<div class="row"><span class="grow mn">Playing a friend needs a free account.</span><button id="nIn">Log in or sign up</button></div>`);
   else {
     if (netBad) h.push(`<p class="note warn">${esc(netBad)}</p>`);
-    const l = pals(), out = PALS.filter((f) => !f.ok && f.from === ME.uid);
-    M.push(fold("pals", "Friends", l.length ? l.length : "", (l.length || out.length ? `<div class="pals">${l.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><button class="go" ${act("dare", other(f))}>Challenge</button></div>`).join("")}${out.map((f) => `<div class="pal"><button class="pn" ${act("pal", f.id)}>${esc(palName(f))}</button><small>Hasn't answered yet</small></div>`).join("")}</div>` : `<p>Add a friend by their username, then you can challenge them any time. Not signed up yet? Invite them.</p>`) + `<div class="row"><button id="fAdd">Add a friend</button><button id="fInv">Invite a friend</button></div>`, !l.length && !out.length));
-    const al = alertBox(), quiet = al.includes("aOff"); if (al && !quiet) h.push(al); // tucked away once alerts are on
-    { const c = recordBox(results()); M.push(fold("rec", "Your record", c.note, c.body)); }
-    M.push(fold("me", "Account", esc(ME.name), (quiet ? al : "") + `<button id="nOut">Log out</button>`));
+    const al = alertBox(); // a reminder, once. After that, alerts are in Settings
+    if (al && !al.includes("aOff") && !store.get("ahint", false)) h.push(`<div class="note">${al}<button id="aNo">${al.includes("aOn") ? "Not now" : "Got it"}</button></div>`);
   }
   box.innerHTML = `<h2>New game</h2>` + h.join("");
   // ---- every game, with whose move it is
-  const live = (MINE || []).filter((q) => q.status !== "done").sort((a, b) => yours(b) - yours(a) || b.updated - a.updated), over = (MINE || []).filter((q) => q.status === "done").sort((a, b) => b.updated - a.updated).slice(0, 5);
-  const row = (q) => { const w = q.seats.find((z) => z && z.uid === q.turn); return `<button class="game" ${act("open", q.id)}>${mine_(q, q.status === "open" ? "scout" : yours(q) ? "tank" : "rifle")}<span><b>${esc("You and " + rivals(q))}</b><small>${esc(mapOf(q))}${q.status === "live" ? `, day ${+q.day}` : ""}${q.status === "live" && q.deadline ? ", " + timeLeft(q) : ""}</small></span><span class="big">${q.status === "done" ? esc(wonText(q)) : q.status === "open" ? `Waiting on ${esc(names(q.seats.filter(free_).map((z) => (z ? z.name : "a player"))))}` : yours(q) ? "<mark>Your turn</mark>" : `Waiting on ${esc((w || {}).name || "")}${late(q) ? ", out of time" : ""}`}</span></button>`; };
-  const near = SLOTS.map((k) => { const d = saved(k); if (!d) return null; const q = JSON.parse(d.cst); return [d.status === "done", `<button class="game" ${act("local", k)} style="${dye(q.co)}">${slotPic(k, d, q)}<span><b>${d.tale !== undefined ? `Campaign, battle ${d.tale + 1}` : esc(sideNames(d, q))}</b><small>${FP.MAPS[d.map].name}${k === "tale" ? "" : k === "ai" ? ", computer on " + LEVEL[d.lvl || "normal"][0].toLowerCase() : ", sharing this phone"}, day ${+d.day}</small></span><span class="big">${d.status === "done" ? "Finished" : k !== "pass" ? "<mark>Your turn</mark>" : esc(d.seats[q.turn].name) + "'s turn"}</span></button>`]; }).filter(Boolean);
-  const on = [...live.map(row), ...near.filter((z) => !z[0]).map((z) => z[1])], off = [...over.map(row), ...near.filter((z) => z[0]).map((z) => z[1])];
-  $("lists").innerHTML = `${on.length || (ME && !MINE) ? `<h2>Open games</h2>${ME && !MINE ? "<p>Loading your online games…</p>" : ""}${on.join("")}` : ""}`;
-  if (!(ME && window.CLOUD)) { const c = recordBox(); M.push(fold("rec", "Your record", c.note, c.body)); }
-  if (off.length) M.push(fold("off", "Finished games", off.length, off.join(""))); $("more").innerHTML = M.join("");
-  stories(); if (ME && MINE) badge(A.length);
-  document.title = (A.length ? `(${A.length}) ` : "") + "Dragonmarch";
+  const live = (MINE || []).filter((q) => q.status !== "done" && !top.has(q.id)).sort((a, b) => yours(b) - yours(a) || b.updated - a.updated), over = (MINE || []).filter((q) => q.status === "done").sort((a, b) => b.updated - a.updated).slice(0, 5);
+  const row = (q) => { const w = q.seats.find((z) => z && z.uid === q.turn); return `<button class="game${q.status === "live" && yours(q) ? " al" : ""}" ${act("open", q.id)}>${mine_(q, q.status === "open" ? "scout" : yours(q) ? "tank" : "rifle")}<span><b>${esc("You and " + rivals(q))}</b><small>${esc(mapOf(q))}${q.status === "live" ? `, day ${+q.day}` : ""}${q.status === "live" && q.deadline ? ", " + timeLeft(q) : ""}</small></span><span class="big">${q.status === "done" ? esc(wonText(q)) : q.status === "open" ? `Waiting on ${esc(names(q.seats.filter(free_).map((z) => (z ? z.name : "a player"))))}` : yours(q) ? "<mark>Your turn</mark>" : `Waiting on ${esc((w || {}).name || "")}${late(q) ? ", out of time" : ""}`}</span></button>`; };
+  const near = SLOTS.map((k) => { const d = saved(k); if (!d) return null; const q = JSON.parse(d.cst); return [d.status === "done", `<button class="game${d.status !== "done" && k !== "pass" ? " al" : ""}" ${act("local", k)} style="${dye(q.co)}">${slotPic(k, d, q)}<span><b>${d.tale !== undefined ? `Campaign, battle ${d.tale + 1}` : k === "ai" && d.seats.length === 2 ? "You and the computer" : esc(sideNames(d, q))}</b><small>${FP.MAPS[d.map].name}${k === "tale" ? "" : k === "ai" ? ", computer on " + LEVEL[d.lvl || "normal"][0].toLowerCase() : ", sharing this phone"}, day ${+d.day}</small></span><span class="big">${d.status === "done" ? "Finished" : k !== "pass" ? "<mark>Your turn</mark>" : esc(d.seats[q.turn].name) + "'s turn"}</span></button>`]; }).filter(Boolean);
+  const here = near.filter((z) => !z[0]).map((z) => z[1]), on = [...live.filter(yours).map(row), ...here, ...live.filter((q) => !yours(q)).map(row)], off = [...over.map(row), ...near.filter((z) => z[0]).map((z) => z[1])];
+  $("lists").innerHTML = `${on.length || (ME && !MINE) ? `<h2>Your games</h2>${ME && !MINE ? "<p>Loading your online games…</p>" : ""}${on.join("")}` : ""}`;
+
+  overHtml = off.join(""); $("more").innerHTML = `<button id="bPals" ${window.CLOUD ? "" : "disabled"}>Friends${ME && pals().length ? " " + pals().length : ""}</button><button id="bRec">Your record</button>`; freshPane();
+  stories(); if (ME && MINE) badge(A.length + turns);
+  document.title = (A.length + turns ? `(${A.length + turns}) ` : "") + "Dragonmarch";
 }
 function lists() { netHome(); }
 // ---- alerts on the phone itself, even when the game is closed. Apple only allows them once the game is on the Home Screen
@@ -1392,7 +1403,7 @@ if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").th
 let wantGame = (new URLSearchParams(location.search).get("g") || "").replace(/[^A-Z0-9]/g, "").slice(0, 6);
 function fromAlert(id) { wantGame = id; goGame(); }
 function goGame() { if (!wantGame || !MINE || busy || !MINE.some((q) => q.id === wantGame)) return; const id = wantGame; wantGame = ""; if (location.search) history.replaceState(null, "", location.pathname); if (G && G.doc.on === id) return; if (dlg.open) dlg.close(); if (G) leave(); openNet(id); }
-$("home").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.a, i = b.dataset.i, f = PALS.find((z) => z.id === i), oops = (x) => toast(say(x));
+for (const box of [$("home"), dlg]) box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.id === "bPals") return void (ME ? openPane("pals") : account()); if (b.id === "aOff") store.set("ahint", true); if (b.id === "aNo") { store.set("ahint", true); return netHome(); } if (dlg.open && (b.dataset.a === "open" || b.dataset.a === "local")) dlg.close(); const k = b.dataset.a, i = b.dataset.i, f = PALS.find((z) => z.id === i), oops = (x) => toast(say(x));
   if (b.id === "nIn") account(); if (b.id === "nOut") ask("Log out?", "Your games stay in your account.", "Log out", async () => { if (store.get("push", "")) await alertsOff(); badge(0); CLOUD.logOut(); }); if (b.id === "nNew") playFriend(); if (b.id === "nLocal") playHere(); if (b.id === "fInv") invite(); if (b.id === "fAdd") addPal(); if (b.id === "aOn") alertsOn(b); if (b.id === "aOff") alertsOff(); if (b.id === "aTest") testAlert();
   if (k === "late") outOfTime(i); if (k === "open") openNet(i); if (k === "local") open(i); if (k === "ask") joinGame(i); if (k === "dare") setup("net", i);
   if (k === "palok") CLOUD.okPal(i).then(() => { toast(`You and ${palName(f)} are friends now`); CLOUD.nudge("pal", i); }, oops); if (k === "palno") CLOUD.dropPal(i).catch(oops);
