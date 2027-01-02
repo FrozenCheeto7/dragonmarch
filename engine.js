@@ -987,5 +987,5 @@
   }
   const think = (s, level) => (level === "easy" ? basic(s, EASY) : level === "hard" ? hard(s) : basic(s));
 
-  root.FP = { castle, lair, coOf, snowing, METEOR, needReg, fits, weather, guard, price, shop, ranged, melee, costOf, taken, offered, skies, foe, crew, copies, alive, left, WATCH, HIDE, ARMOR, ridden, led, clearTiles, CLASS, armed, onFoot, gridId, REV, around, dist, sea, land, home, naval, veiled, takes, tally, dropTiles, SIGHT, seenTiles, notices, sees, MAPS, TER, U, CO, ORDER, need, capNeed, grid, newGame, act, think, reach, pathTo, canStop, targets, forecast, at, byId, moveOf, rangeOf, capRate, props, hp10, foot };
+  root.FP = { eye: (k) => SIGHT[k], castle, lair, coOf, snowing, METEOR, needReg, fits, weather, guard, price, shop, ranged, melee, costOf, taken, offered, skies, foe, crew, copies, alive, left, WATCH, HIDE, ARMOR, ridden, led, clearTiles, CLASS, armed, onFoot, gridId, REV, around, dist, sea, land, home, naval, veiled, takes, tally, dropTiles, SIGHT, seenTiles, notices, sees, MAPS, TER, U, CO, ORDER, need, capNeed, grid, newGame, act, think, reach, pathTo, canStop, targets, forecast, at, byId, moveOf, rangeOf, capRate, props, hp10, foot };
 })(typeof window === "undefined" ? globalThis : window);

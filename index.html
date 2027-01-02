@@ -109,8 +109,9 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
 #panel>div{max-width:720px;margin:0 auto;display:grid;gap:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>button{flex:1 1 auto}.row .grow{flex:1 1 150px}
 .row.top svg{width:42px;height:42px;flex:none}.slim{display:flex;gap:8px;align-items:center;min-height:46px}.slim>svg{width:42px;height:42px;flex:none;overflow:visible}.slim .t{flex:1 1 0;min-width:0;line-height:1.2}.slim .t small{display:block;font-size:14px}.slim button{flex:none;padding:6px 14px}.slim button.sq{width:44px;padding:0;font-size:19px}.row button.sq{flex:0 0 44px;padding:0;font-size:19px}.slim button.end{padding:6px 12px}
-.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px}
-.shop button{display:grid;grid-template-columns:36px 1fr;gap:8px;text-align:left;padding:5px 8px;align-items:center;background:#fff;line-height:1.2}.shop svg{width:36px;height:36px}.shop small{font-weight:600;font-size:13px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px}
+.shop button{display:grid;grid-template-columns:32px 1fr;gap:0 7px;text-align:left;padding:3px 5px;align-items:center;align-content:center;background:#fff;line-height:1.05;font-size:14px;min-height:48px}.shop button>span{min-width:0}.shop button b{display:block;margin-top:2px;font-weight:600}.shop svg{width:32px;height:32px;overflow:visible}.shop .dear{color:#77748a}.shop .dear svg{opacity:.55}.shop [aria-pressed=true]{background:var(--ink);color:#fff}.shop [aria-pressed=true] svg{opacity:1}
+.ucard{background:#fff;border-radius:14px;padding:8px 10px;display:grid;gap:6px;margin-bottom:2px}.uh{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.uh svg{width:76px;height:76px;overflow:visible}.uh h3{margin:0;font-size:22px}.uh p{margin:2px 0 0;line-height:1.2}.uf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.uf span{background:var(--soft);border-radius:9px;padding:3px 8px;text-align:center;line-height:1.15}.uf small,.uf b{display:block}.ug{line-height:1}.ucard .mu{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.ucard .mu>span{background:var(--soft)}.ucard>button{width:100%}#panel:has(.ucard){max-height:80%}
 .mu{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;width:100%}.mu.two{grid-template-columns:repeat(10,minmax(0,1fr))}
 .mu>span{display:grid;justify-items:center;background:#fff;border-radius:7px;padding:2px 0 3px}.shop .mu>span{background:var(--soft)}
 .mu svg,.shop .mu svg{width:100%;max-width:34px;height:auto;aspect-ratio:1}.mu .no svg{opacity:.3}
@@ -158,7 +159,7 @@ dl{margin:0;display:grid;gap:8px}dt{font-weight:800}dd{margin:0}
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<script src="engine.js?v=3a659bb6"></script><script src="seasons.js?v=9c135ad2"></script><script type="module" src="cloud.js?v=867c852c"></script>
+<script src="engine.js?v=ad3f4d84"></script><script src="seasons.js?v=9c135ad2"></script><script type="module" src="cloud.js?v=867c852c"></script>
 <script>
 {
 // ---------- art: every unit drawn on a 40 x 40 tile; --t and --d are the side's colour and its shade ----------
@@ -965,7 +966,14 @@ function panel() {
   } else {
     const u = cur && seeAt(cur.x, cur.y), i = cur ? cur.y * g.w + cur.x : 0, t = cur && FP.TER[g.t[i]], mine = myTurn();
     if (cur && !u && mine && FP.shop(s, me, i)) {
-      h = `<b>${g.t[i] === "P" ? "Launch" : "Recruit"}, ${s.funds[me].toLocaleString("en-US")} gold</b><div class="shop">${kinds().filter((k) => FP.home(k) === FP.shop(s, me, i)).map((k) => { const D = FP.U[k]; B.push(() => play({ t: "buy", x: cur.x, y: cur.y, k })); return `<button data-b="${B.length - 1}" ${FP.price(s, me, k) > s.funds[me] ? "disabled" : ""}>${pic(k, me)}<span>${D.n}, ${FP.price(s, me, k).toLocaleString("en-US")}<br><small>${tip(k)}</small></span>${FP.armed(k) ? strip(k, me) : ""}</button>`; }).join("")}</div><div class="row">${btn("Close", unsel)}${btn("Compare units", () => guide({ A: "gunship", P: "cruiser", F: "tank" }[FP.shop(s, me, i)], me))}</div>`;
+      // tap a unit to read about it; only the button on its card buys it
+      const verb = g.t[i] === "P" ? "Launch" : "Recruit", list = kinds().filter((k) => FP.home(k) === FP.shop(s, me, i)), gold = (n) => n.toLocaleString("en-US"), k = list.includes(cur.pick) ? cur.pick : "", at = { ...cur };
+      let card = "";
+      if (k) {
+        const D = FP.U[k], cost = FP.price(s, me, k), lack = cost - s.funds[me], fact = (t, v) => `<span><small>${t}</small><b>${v}</b></span>`;
+        card = `<div class="ucard"><div class="uh">${pic(k, me)}<div><h3>${D.n}</h3><p>${tip(k)}</p></div></div><div class="uf">${fact("Moves", D.m)}${fact("Sees", FP.eye(k))}${fact("Attacks", !FP.armed(k) ? "No" : D.r ? `${D.r[0]} to ${D.r[1]} tiles` : D.arc ? `1 to ${D.arc} tiles` : "Next to it")}</div>${FP.armed(k) ? `<small class="ug">How it does against each unit</small><div style="--n:${kinds().length > 12 ? Math.ceil(kinds().length / 2) : kinds().length}">${strip(k, me)}</div>` : ""}${btn(lack > 0 ? `You need ${gold(lack)} more gold` : `${verb} for ${gold(cost)}`, () => play({ t: "buy", x: at.x, y: at.y, k }), "go", lack > 0)}</div>`;
+      }
+      h = `${card}<b>${verb}, you have ${gold(s.funds[me])} gold</b><div class="shop">${list.map((v) => { const cost = FP.price(s, me, v); B.push(() => { cur.pick = v; draw(); }); return `<button data-b="${B.length - 1}" aria-pressed="${v === k}" class="${cost > s.funds[me] ? "dear" : ""}">${pic(v, me)}<span>${FP.U[v].n}<b>${gold(cost)}</b></span></button>`; }).join("")}</div><div class="row">${btn("Close", unsel)}${btn("Compare units", () => guide(k || { A: "gunship", P: "cruiser", F: "tank" }[FP.shop(s, me, i)], me))}</div>`;
     } else {
       const c = FP.CO[s.co[me]], rest = s.units.filter((q) => q.o === me && !q.d && !q.a2).length, end = !mine ? "" : btn("End turn", () => ask("Are you sure you'd like to end your turn?", rest ? `${rest} ${rest === 1 ? "unit hasn't" : "units haven't"} moved yet.` : "All your units have moved.", "End turn", () => play({ t: "end" })), "go end");
       if (u) h = slim(mug(u), `${nm(u)}${veil(u) ? ", strength hidden" : FP.hp10(u) < 10 ? `, strength ${FP.hp10(u)}` : ""}`, FP.lair(u) ? "Attacks anyone who ends a turn in the red. Any armed unit can hurt it from right next to it" : u.o < 0 ? "Attacks anyone who ends a turn in the red" : stats(u), info(u), end);
@@ -1264,7 +1272,8 @@ const LESSON = [ // say: the words. at: the tile to tap. btn: the button to tap.
   { say: "Before you attack, you see how much damage each side will take. He'll hit back, but you come out ahead. Tap Attack!", btn: /Attack/, ok: () => foeHp() < 100 },
   { say: "Your Knight lost 2 strength. The number on him is what's left, out of 10. Let's heal him! Your hero's power is charged, so tap Power, then Second wind.", btn: /Power/, ok: () => G.s.pow[0] > 0 },
   { say: "He got his 2 strength back, and his number is gone. Fighting charges that power up again. Now let's recruit some help. Tap your barracks.", at: [1, 2], ok: () => cur && cur.x === 1 && cur.y === 2 },
-  { say: "Pick anyone you can afford. The pictures show who each unit is good against.", btn: /Footmen|Archers|Scout|Knight/, ok: () => G.s.units.filter((u) => u.o === 0).length > 2 },
+  { say: "Tap a unit to read about it. It won't cost you anything yet.", btn: /Footmen|Archers|Scout|Knight/, ok: () => cur && cur.pick },
+  { say: "The small pictures show who this unit is good against. Look at a few others if you like, then tap Recruit.", btn: /^Recruit for|Footmen|Archers|Scout|Knight/, lit: /^Recruit for/, ok: () => G.s.units.filter((u) => u.o === 0).length > 2 },
   { say: "New units can move next turn. That's everything for now, so tap End turn.", btn: /End turn/, ok: () => went(3) },
   { say: "Finish the battle! Tap your Knight.", spot: () => { const u = G.s.units.find((q) => q.k === "tank" && q.o === 0); return [u.x, u.y]; }, ok: () => picked("tank") },
   { say: "Tap the enemy.", at: [7, 3], ok: () => sel && sel.v },
@@ -1278,7 +1287,7 @@ function tutor() { // after every change on the board: move on, and point at wha
   const l = lesson(); t.hidden = !l || G.doc.status === "done"; if (G.doc.status === "done") return lessonOver(); if (!l) return;
   t.innerHTML = `<svg class="s0" viewBox="0 0 120 120" aria-hidden="true"><use href="#f_marlow"/></svg><p>${l.say}</p><small>${(G.les || 0) + 1} of ${LESSON.length}</small>`;
   const p = lessonAt(l); if (p) { $("pl").insertAdjacentHTML("beforeend", `<svg ${frame()} style="position:absolute;inset:0"><path class="glow" d="${hexa(p[0], p[1], 0.92)}"/></svg>`); }
-  if (l.btn) $("pin").querySelectorAll("[data-b]").forEach((b) => b.classList.toggle("lit", l.btn.test(b.textContent) && !b.disabled));
+  if (l.btn) $("pin").querySelectorAll("[data-b]").forEach((b) => b.classList.toggle("lit", (l.lit || l.btn).test(b.textContent) && !b.disabled));
 }
 function lessonOver() {
   if (G.told) return; G.told = 1; store.set("learned", 1); $("tut").hidden = true;
