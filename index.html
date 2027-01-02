@@ -91,7 +91,7 @@ claude-share{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-to
 #ov .r{fill:var(--sun);opacity:.6}#ov .pk{fill:#fff;fill-opacity:.8;stroke:#fff;stroke-width:4;stroke-linejoin:round}#ov .pk.o{fill:none;stroke:#1c1b2e;stroke-width:8.500}#pl .pt{fill:var(--ember);stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 1px 1.500px #000a);animation:pt .5s ease-in-out infinite alternate}@keyframes pt{to{transform:translateY(-6px)}}.un.chosen{z-index:2}.un.chosen>svg:first-child{filter:drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff) drop-shadow(0 -1.2px 0 #fff)}#ov .rl{fill:var(--sun);opacity:.42}#pl .aw{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}#pl .aw.o{stroke:#1c1b2e;stroke-width:10.500}#pl .ah{fill:#fff;stroke:#fff;stroke-width:1.500;stroke-linejoin:round}#pl .ah.o{stroke:#1c1b2e;stroke-width:6}#ov .rb{fill:var(--sun);fill-opacity:.6;stroke:#fff;stroke-width:2.500;stroke-dasharray:4 4}#ov .th{fill:var(--ember);opacity:.42}#ov .x{fill:none;stroke:var(--ember);stroke-width:3.500;paint-order:stroke}#ov .xx{fill:none;stroke:#fff;stroke-width:7}
 #ov .j{fill:#fff;opacity:.75}#ov .jr{fill:none;stroke:#1f9d55;stroke-width:4}
 #ov .cur{fill:none;stroke:#fff;stroke-width:3.500}#ov .cc{fill:none;stroke:#1c1b2e;stroke-width:6.500}
-.un{transition:transform .09s linear;pointer-events:none}.un svg{width:100%;height:100%;display:block;overflow:visible}.un.wade::after{content:"";position:absolute;left:8%;top:66%;width:84%;height:30%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M1 4q5-4 9.500 0t9.500 0 9.500 0 9.500 0v5q-3 5-19 5T1 9z' fill='%233f9fd0'/%3E%3Cpath d='M1 4q5-4 9.500 0t9.500 0 9.500 0 9.500 0M9 10q4-2.500 7.500 0t7.500 0 7 0' fill='none' stroke='%23dff4fc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.un.wade i{z-index:1}.un.ring::before{content:"";position:absolute;left:5.500%;top:77%;width:89%;height:21%;box-sizing:border-box;border-radius:50%;background:#ffc62e;border:2px solid #1c1b2e}.un.ring svg{position:relative}.un.fl svg{transform:scaleX(-1)}
+.un{transition:transform .09s linear;pointer-events:none}.un svg{width:100%;height:100%;display:block;overflow:visible}.un.wade::after{content:"";position:absolute;left:8%;top:66%;width:84%;height:30%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14'%3E%3Cpath d='M1 4q5-4 9.500 0t9.500 0 9.500 0 9.500 0v5q-3 5-19 5T1 9z' fill='%233f9fd0'/%3E%3Cpath d='M1 4q5-4 9.500 0t9.500 0 9.500 0 9.500 0M9 10q4-2.500 7.500 0t7.500 0 7 0' fill='none' stroke='%23dff4fc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}.un.wade i{z-index:1}.un.ring::before{content:"";position:absolute;left:5.500%;top:77%;width:89%;height:21%;box-sizing:border-box;border-radius:50%;background:#ffc62e;border:2px solid #1c1b2e}.un.ring svg{position:relative}.un.fl svg{transform:scaleX(-1)}.un.wyrm.fl svg{transform:scale(-1.450,1.450)}
 .wyrm,.wyrm svg,svg.wyrm{--t:#5b4a55;--d:#33262f}.un.wyrm svg{transform:scale(1.45);transform-origin:50% 72%}.un.done svg{opacity:.5}.un.hurt{animation:hurt .4s}.un.gone{opacity:0;transition:opacity .35s}
 @keyframes hurt{25%{margin-left:-4px}50%{margin-left:4px}75%{margin-left:-3px}}
 .un .bd,.un.done .bd,.un.ring .bd,.un.fl .bd{position:absolute;left:20.300%;top:79.600%;width:59.400%;height:auto;transform:none;opacity:1}.un:has(.bd) i{bottom:20%;right:0}.bp{width:46px;height:auto;vertical-align:-5px;margin-right:8px}.sw.solo{border-top:0;padding:6px 0}
@@ -159,7 +159,7 @@ dl{margin:0;display:grid;gap:8px}dt{font-weight:800}dd{margin:0}
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
-<script src="engine.js?v=ad3f4d84"></script><script src="seasons.js?v=9c135ad2"></script><script src="motion.js?v=fb6f0c02"></script><script type="module" src="cloud.js?v=867c852c"></script>
+<script src="engine.js?v=ad3f4d84"></script><script src="seasons.js?v=9c135ad2"></script><script src="motion.js?v=bb8f8f6e"></script><script src="battle.js?v=59251dcf"></script><script type="module" src="cloud.js?v=867c852c"></script>
 <script>
 {
 // ---------- art: every unit drawn on a 40 x 40 tile; --t and --d are the side's colour and its shade ----------
@@ -831,7 +831,7 @@ dlg.addEventListener("change", (e) => { if (e.target.id === "lvS" || e.target.id
 $("home").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.id === "bRec") openPane("rec"); });
 const lively = () => store.get("lively", true); // units sway in place and gallop when they travel
 const relive = (on) => { store.set("lively", on); if (G && !$("play").hidden) units(); };
-const livelyRow = (id) => `<label class="sw solo" for="${id}"><span><b>Unit movement</b><small>Units stir in place, and walk, ride or fly when they travel. Turn it off for a still map.</small></span><input type="checkbox" role="switch" id="${id}" ${lively() ? "checked" : ""}></label>`;
+const livelyRow = (id) => `<label class="sw solo" for="${id}"><span><b>Animations</b><small>Units stir, travel, fight and capture. Tap the map to skip a fight. Turn this off for a still, faster game.</small></span><input type="checkbox" role="switch" id="${id}" ${lively() ? "checked" : ""}></label>`;
 const moving = (k, go) => (lively() && document.getElementById(k) ? MOTION.make(k, go, document.getElementById(k).innerHTML, ART[k], ART.tank) : null);
 function pose(e, k, go) { // what a piece on the board looks like: standing, or on its way
   const on = lively(), key = k + (on ? (go ? "+" : ".") : ""); if (e.dataset.fk === key) return; const was = e.firstElementChild, n = moving(k, go); e.dataset.fk = key; e.dataset.k = k;
@@ -839,14 +839,15 @@ function pose(e, k, go) { // what a piece on the board looks like: standing, or 
   else { const q = document.createElementNS("http://www.w3.org/2000/svg", "svg"); q.setAttribute("viewBox", "0 0 40 40"); q.setAttribute("aria-hidden", "true"); q.setAttribute("class", was.getAttribute("class").replace(" rest", "")); q.innerHTML = `<use href="#${k}"/>`; was.replaceWith(q); }
 }
 const offView = "IntersectionObserver" in window ? new IntersectionObserver((l) => l.forEach((q) => q.target.toggleAttribute("data-off", !q.isIntersecting)), { rootMargin: "40px" }) : null; // nobody sees those, so they rest
-const turnTo = (e, from, to) => { const a = from[0] + (from[1] & 1) / 2, b = to[0] + (to[1] & 1) / 2; if (a === b) return; e.toggleAttribute("data-left", b < a); if (G) (G.dirs = G.dirs || {})[e.dataset.u] = b < a; };
+const turnTo = (e, from, to) => { const a = from[0] + (from[1] & 1) / 2, b = to[0] + (to[1] & 1) / 2; if (a !== b) e.dataset.face = b < a ? "l" : "r"; }, home_ = (e) => { delete e.dataset.face; }; // looks where it is going, and back to its own side's way once it is there
+const who_ = (e, u) => { e.who = { k: u.k, o: u.o, air: FP.U[u.k].t === "air", ridden: FP.ridden(u) ? (u.k === "fighter" ? "mage" : "hero") : "", hero: G.s.co[u.o], second: !!u.a2, left: left_(u.o) }; };
 const marks = () => !!store.get("marks", false);
 const onePhone = () => !G.doc.on && G.doc.seats.filter((q) => !q.cpu).length > 1;
 const shapeOf = (o) => { const l = G.s.team ? SEATS : turnsOf(G.s), me = onePhone() ? l[0] : mySeat(); return SHAPES[[me, ...l.filter((q) => q !== me)].indexOf(o)]; }; // you are always the star. Sharing a phone, player 1 is, so the shapes don't swap every turn
 const band = (o) => `<path d="M-17 26.200L0 36 17 26.200V19.500H-17Z" fill="var(--d)" stroke="#1c1b2e" stroke-width="1.600" stroke-linejoin="round"/><path transform="translate(0 26.700) scale(.78)" d="${shapeOf(o)[1]}" fill="#fff"/>`;
 const bandPic = (o) => `<svg class="s${o} bp" viewBox="-18.500 18 37 19.500" role="img" aria-label="${shapeOf(o)[0]}">${band(o)}</svg>`;
-const left_ = (o) => { const g = FP.grid(G.s.map), i = g.t.findIndex((t, n) => t === "H" && g.own[n] === o); return g.n === 2 && g.h >= g.w ? o === 1 : o >= 0 && i % g.w > g.w / 2; }; // sides on the right face left
-function unitEl(u) { let e = $("us").querySelector(`[data-u="${u.id}"]`); if (!e) { e = document.createElement("div"); e.className = "un s" + u.o + (left_(u.o) ? " fl" : ""); e.dataset.u = u.id; e.innerHTML = mug(u) + "<i hidden></i><em hidden></em><b hidden></b>"; if (G.dirs && G.dirs[u.id]) e.toggleAttribute("data-left", true); $("us").append(e); if (offView) offView.observe(e); } return e; }
+const left_ = (o) => o > 0 && o % 2 === 1; // player 1 always faces right and player 2 left, on every map. With more players they take turns, which also keeps a team facing one way
+function unitEl(u) { let e = $("us").querySelector(`[data-u="${u.id}"]`); if (!e) { e = document.createElement("div"); e.className = "un s" + u.o + (left_(u.o) ? " fl" : ""); e.dataset.u = u.id; e.innerHTML = mug(u) + "<i hidden></i><em hidden></em><b hidden></b>"; who_(e, u); $("us").append(e); if (offView) offView.observe(e); } return e; }
 const needAt = (q) => { const g = FP.grid(G.s.map); return FP.capNeed(g.t[q.y * g.w + q.x]); };
 const capOf = (u) => { const c = G.s.caps[u.y * FP.grid(G.s.map).w + u.x]; return c && c.u === u.id ? c : null; }; // capture progress of the unit standing here
 function units() {
@@ -854,13 +855,13 @@ function units() {
   $("fg").innerHTML = V && s.fog ? `<svg ${frame()}><path d="${FP.grid(s.map).t.map((_, i) => (V.has(i) || FP.grid(s.map).t[i] === " " ? "" : hexa(i % w, Math.floor(i / w), 1.01))).join("")}"/></svg>` : "";
   for (const u of s.units) {
     if (!seeAt(u.x, u.y)) continue;
-    const e = unitEl(u); keep.add(String(u.id)); e.style.opacity = "";
+    const e = unitEl(u); keep.add(String(u.id)); e.style.opacity = e.style.visibility = ""; who_(e, u);
     
     const st = sel && sel.u === u.id && sel.to && sel.at ? sel.to : u; put(e, st.x, st.y);
     const load = !s.fog || !FP.foe(s, u.o, eyes()) || eyes() === null ? (FP.ridden(u) ? 0 : (u.cargo || []).length) : 0; pose(e, look(u, s.co[u.o]), false); e.className = `un s${u.o}${left_(u.o) ? " fl" : ""}${u.d ? " done" : ""}${u.k === "lord" || (FP.ridden(u) && u.k === "bomber") || (load && u.cargo.some((q) => q.k === "lord")) ? " ring" : ""}${FP.grid(s.map).t[st.y * w + st.x] === "r" && FP.land(u.k) ? " wade" : ""}${FP.lair(u) ? " wyrm" : ""}${sel && sel.u === u.id && !aim ? " chosen" : ""}`; e.children[3].textContent = "+" + load; e.children[3].hidden = !load;
     const h = FP.hp10(u); e.children[1].textContent = veil(u) ? "?" : h; e.children[1].hidden = h >= 10 && !veil(u);
     const bd = marks() && u.o >= 0 ? shapeOf(u.o)[0] + u.o : ""; if ((e.dataset.m || "") !== bd) { e.dataset.m = bd; const q = e.querySelector(".bd"); if (q) q.remove(); if (bd) e.insertAdjacentHTML("beforeend", `<svg class="bd" viewBox="-18.500 18 37 19.500" aria-hidden="true">${band(u.o)}</svg>`); }
-    const cp = capOf(u); e.children[2].hidden = !cp; e.children[2].textContent = cp ? `${needAt(u) - cp.left}/${needAt(u)}` : "";
+    const cp = capOf(u); e.children[2].hidden = !cp; e.children[2].textContent = cp ? `${needAt(u) - cp.left}/${needAt(u)}` : ""; BATTLE.pole(e, cp && st.x === u.x && st.y === u.y ? (needAt(u) - cp.left) / needAt(u) : null, needAt(u) === 30);
   }
   [...box.children].forEach((e) => { if (!keep.has(e.dataset.u)) e.remove(); });
 }
@@ -1011,7 +1012,7 @@ async function step(u, x, y) { // walk the piece along its arrow; nothing is fin
   const g = G, me = sel, e = unitEl(u); busy = true; $("pl").innerHTML = "";
   const ms = lively() && !calm.matches ? MOTION.pace(FP.U[u.k].m, me.path.length - 1) : 85; if (ms !== 85) { pose(e, look(u, g.s.co[u.o]), true); e.style.transition = `transform ${ms}ms linear`; }
   for (let i = 0; i < me.path.length; i++) { const [X, Y] = me.path[i]; if (i) turnTo(e, me.path[i - 1], me.path[i]); put(e, X, Y); if (i && !calm.matches) await sleep(ms); if (G !== g) return; }
-  e.style.transition = "";
+  e.style.transition = ""; home_(e);
   busy = false; if (sel === me) settle({ x, y }, true, me.way); draw();
 }
 function tap(x, y) {
@@ -1045,6 +1046,7 @@ function tap(x, y) {
   draw();
 }
 let lastAt = null;
+$("play").addEventListener("click", () => BATTLE.rush(), true); // a tap hurries a fight along
 $("board").addEventListener("click", (e) => { // the tile whose middle is nearest to the tap
   if (Date.now() - (setZoom.at || 0) < 350) return; const b = $("board").getBoundingClientRect(), g = FP.grid(G.s.map), k = b.width / (g.w * HS + HS / 2), px = (e.clientX - b.left) / k, py = (e.clientY - b.top) / k; let best = null;
   for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) { const d = Math.hypot(px - mx(x, y), py - my(y)); if (g.t[y * g.w + x] !== " " && d < HR + 2 && (!best || d < best.d)) best = { d, x, y }; }
@@ -1063,15 +1065,24 @@ async function animate(ev, g, V) { // V: tiles the viewer can see, or null witho
   const o = eyes(), shown = (x, y) => !V || V.has(y * FP.grid(g.s.map).w + x);
   const el = (id) => $("us").querySelector(`[data-u="${id}"]`), wait = (ms) => (g.skip || calm.matches ? 0 : sleep(ms));
   const pop = (x, y, t) => { if (g.skip) return; const p = document.createElement("div"); p.className = "pop"; put(p, x, y); p.textContent = t; $("board").append(p); setTimeout(() => p.remove(), 850); };
+  const inView = (q) => { if (!q) return false; const a = q.getBoundingClientRect(), b = $("view").getBoundingClientRect(); return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom; };
+  const acted = () => lively() && !calm.matches && !g.skip && !document.hidden; let cut = null;
   for (const e of ev) {
     if (G !== g) return;
+    if (e.e === "hit" && acted() && (shown(e.vx, e.vy) || el(e.v))) { // the whole fight, acted out
+      const v = el(e.v), a0 = el(e.a), a = a0 && a0.style.opacity !== "0" && (shown(e.ax, e.ay) || a0.who.o === o) ? a0 : null, back = cut && cut.a === e.v && cut.v === e.a;
+      if (v && (inView(v) || inView(a))) { if (back && cut.cut) { if (e.dead) v.style.visibility = "hidden"; cut = null; continue; }
+        const w = a ? a.who : {}, c = await BATTLE.strike({ board: $("board"), a: { el: a, x: e.ax, y: e.ay, k: w.k, left: w.left }, d: { el: v, x: e.vx, y: e.vy, air: v.who.air, left: v.who.left }, n: e.n, dead: e.dead, ridden: w.ridden, hero: w.hero, second: w.second, calm: back ? 1.350 : 1 });
+        cut = { a: e.a, v: e.v, cut: c }; continue; } }
+    if (e.e === "cap" && acted() && shown(e.x, e.y)) { const q = $("us").querySelector(`[data-u="${(FP.at(g.s, e.x, e.y) || {}).id}"]`), n = needAt(e), p = q && q.querySelector(":scope>.pole");
+      if (q && inView(q)) { await BATTLE.take({ board: $("board"), el: q, x: e.x, y: e.y, from: p ? +p.dataset.p : 0, to: (n - e.left) / n, castle: n === 30, text: e.left ? `${n - e.left} of ${n}` : "Captured!", paint: builds }); continue; } }
     if (e.e === "move" && g.at && String(e.path[e.path.length - 1]) === g.at) { g.at = ""; continue; } // it already walked there
     if (e.e === "move") { const mu = FP.byId(g.s, e.u) || { id: e.u, k: e.k, o: e.o }, ms = lively() && !calm.matches ? MOTION.pace(FP.U[e.k].m, e.path.length - 1) : 85; let was = null, walker = null;
      for (const [x, y] of e.path) {
       const vis = !V || e.o === o || (e.o < 0 && V.has(y * FP.grid(g.s.map).w + x)) || FP.notices(g.s, x, y, e.k, o, V), q = vis ? unitEl(FP.byId(g.s, e.u) || { id: e.u, k: e.k, o: e.o }) : el(e.u);
       if (!q) { was = [x, y]; continue; } q.style.opacity = vis ? "" : 0; if (!vis) { was = [x, y]; continue; }
       if (ms !== 85 && walker !== q) { walker = q; pose(q, look(mu, g.s.co[e.o]), true); if (was) { q.style.transition = "none"; put(q, ...was); void q.offsetWidth; } q.style.transition = `transform ${ms}ms linear`; } if (was) turnTo(q, was, [x, y]); put(q, x, y); if (was) await wait(ms); was = [x, y]; }
-      if (walker && walker.isConnected) { walker.style.transition = ""; pose(walker, look(mu, g.s.co[e.o]), false); } }
+      if (walker && walker.isConnected) { walker.style.transition = ""; pose(walker, look(mu, g.s.co[e.o]), false); } const at = el(e.u); if (at) home_(at); }
     if (e.e === "trap") { if (shown(e.x, e.y)) { pop(e.x, e.y, "Ambush!"); await wait(700); } }
     if (e.e === "hit" && (shown(e.vx, e.vy) || el(e.v))) { const q = el(e.v); pop(e.vx, e.vy, "-" + e.n); if (q) { q.classList.add("hurt"); if (e.dead) q.classList.add("gone"); } await wait(480); }
     if (e.e === "burn" && shown(e.x, e.y)) { units(); pop(e.x, e.y, "Burned -1"); await wait(420); }
